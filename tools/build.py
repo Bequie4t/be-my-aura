@@ -68,7 +68,7 @@ def nav(up, cur):
     links = ''.join(f'<a href="{up}{h}"{" aria-current=\"page\"" if h == cur else ""}>{bi(l)}</a>' for h, l in items)
     return f'''<header class="nav wrap">
   <a class="brand label" href="{up}index.html"><i></i>BE MY AURA</a>
-  <nav class="label" aria-label="주 메뉴" data-ko-label="주 메뉴" data-en-label="Main">{links}<button class="lang" type="button" aria-label="언어 바꾸기 / Switch language"><span data-l="ko">KO</span><span data-l="en">EN</span></button></nav>
+  <nav class="label" aria-label="주 메뉴" data-ko-label="주 메뉴" data-en-label="Main">{links}<button class="lang" type="button" aria-label="KO EN 언어 바꾸기"><span data-l="ko">KO</span><span data-l="en">EN</span></button></nav>
 </header>
 '''
 
