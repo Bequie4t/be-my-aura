@@ -1,0 +1,914 @@
+{
+ "works": [
+  {
+   "id": "spec-001",
+   "no": "SPEC-001",
+   "title": "HOLIDAY",
+   "year": "2026",
+   "cls": {
+    "ko": "이벤트 웹 · 프로모션",
+    "en": "Event web · Promotion"
+   },
+   "nature": {
+    "ko": "클라이언트 · 창호 시공사",
+    "en": "Client · Window installer"
+   },
+   "role": {
+    "ko": "기획, 디자인, 개발",
+    "en": "Planning, design, development"
+   },
+   "tools": "HTML · CSS · JavaScript · AI image tools",
+   "cover": [
+    {
+     "src": "assets/work-holiday.webp",
+     "keep": true
+    }
+   ],
+   "summary": {
+    "ko": "창호 시공사의 연말 감사 이벤트 화면입니다. 메인 배너에서 이벤트 상세, 방문상담 신청, 접수 완료까지 이어지도록 만들고, 확정 범위에 더해 첫 화면 연출을 넣은 추가형과 사이트 색을 이벤트 톤으로 맞춘 안을 함께 제안했습니다. 클라이언트 이름과 금액이 보이지 않도록 화면을 흐리게 처리했습니다.",
+    "en": "A year-end thank-you event for a window installer, running from the main banner through event details and a visit-consultation form to the confirmation screen. Alongside the agreed scope, I proposed an extended version with an animated first screen and a version that tints the whole site in the event tone. Screens are blurred to hide the client name and prices."
+   },
+   "goal": {
+    "ko": "광고로 들어온 사람이 이벤트를 보고 방문상담 신청까지 끊기지 않고 가게 하는 것.",
+    "en": "Carry people who arrive from an ad straight from the event to a consultation request."
+   },
+   "concept": {
+    "ko": "기존 사이트는 그대로 두고, 연말 동안만 브라운과 샴페인 톤의 이벤트가 겹쳐 보이도록.",
+    "en": "Leave the existing site as it is and lay a brown-and-champagne event over it for the season."
+   },
+   "process": {
+    "ko": [
+     "미팅에서 확정한 범위를 메인 배너, 이벤트 상세, 방문상담 전용 폼, 접수 완료 화면으로 정리했습니다.",
+     "광고 링크의 구분값에 따라 첫 화면 배너가 달라지고, 신청 폼에 어느 광고로 들어왔는지 함께 남도록 했습니다.",
+     "옵션을 고르면 예상 금액이 바로 바뀌는 견적표를 붙여 추가 제안을 비교해 고를 수 있게 했습니다.",
+     "마감과 결과 발표 날짜에 맞춰 화면 문구가 바뀌도록 구성했습니다."
+    ],
+    "en": [
+     "Turned the agreed scope into a main banner, event details, a dedicated consultation form and a confirmation screen.",
+     "Made the first-screen banner change with a tag on the ad link, and recorded which ad each request came from.",
+     "Added a price table that updates as options are picked, so the extra proposals could be compared.",
+     "Scheduled the copy to change on the closing and announcement dates."
+    ]
+   },
+   "dropped": {
+    "ko": [],
+    "en": []
+   },
+   "status": {
+    "ko": "클라이언트와 범위를 확정해 진행한 작업입니다.",
+    "en": "Carried out on a scope agreed with the client."
+   },
+   "links": [],
+   "gallery": [
+    {
+     "src": "assets/case-holiday-main.jpg",
+     "cap": {
+      "ko": "메인 — 확정안과 두 가지 추가 제안",
+      "en": "Main — the agreed version and two extra proposals"
+     }
+    },
+    {
+     "src": "assets/case-holiday-price.jpg",
+     "cap": {
+      "ko": "옵션에 따라 바뀌는 견적표",
+      "en": "A price table that follows the options"
+     }
+    }
+   ],
+   "slug": "holiday"
+  },
+  {
+   "id": "spec-002",
+   "no": "SPEC-002",
+   "title": "WINDOW & SASH",
+   "year": "2026",
+   "cls": {
+    "ko": "웹사이트 · 견적 계산 · 예약",
+    "en": "Website · Estimate · Booking"
+   },
+   "nature": {
+    "ko": "클라이언트 제안 · 창호 시공사",
+    "en": "Client proposal · Window installer"
+   },
+   "role": {
+    "ko": "기획, 디자인, 개발",
+    "en": "Planning, design, development"
+   },
+   "tools": "HTML · CSS · JavaScript",
+   "cover": [
+    {
+     "src": "assets/work-window.webp",
+     "keep": true
+    }
+   ],
+   "summary": {
+    "ko": "창호 교체를 고민하는 사람이 전화하기 전에 예상 금액부터 확인하고, 그 조건 그대로 무료 실측 예약까지 이어지는 사이트입니다. 시공 사례, 집 형태별 사례, 관리자 화면까지 구성했습니다. 화면은 흐리게 처리했습니다.",
+    "en": "A site where someone thinking about new windows sees an estimate before calling, then books a free measurement on the same terms. It also has case studies, cases by home type and an admin screen. Screens are blurred."
+   },
+   "goal": {
+    "ko": "견적 문의의 첫 벽인 ‘얼마인지 모른다’를 없애는 것.",
+    "en": "Remove the first barrier to asking for a quote: not knowing the price."
+   },
+   "concept": {
+    "ko": "창 하나 바꾸는 일, 견적부터 분명하게.",
+    "en": "Changing a window, starting with a clear estimate."
+   },
+   "process": {
+    "ko": [
+     "평형, 교체 범위, 유리 등급, 층수 네 가지 질문으로 철거·폐기 비용과 부가세까지 더한 예상 금액을 보여 주는 계산기를 만들었습니다.",
+     "견적 결과를 붙인 채 실측 날짜를 고르는 예약으로 이었습니다.",
+     "집 형태를 고르면 비슷한 집의 시공 사례만 보이게 했습니다.",
+     "방향이 다른 제안 A~D를 나란히 비교해 볼 수 있게 만들었습니다."
+    ],
+    "en": [
+     "Built a calculator that turns four questions — home size, scope, glass grade, floor — into an estimate including removal and tax.",
+     "Linked it to booking, so the estimate travels with the chosen measurement date.",
+     "Let visitors filter case studies by home type.",
+     "Made proposals A–D viewable side by side."
+    ]
+   },
+   "dropped": {
+    "ko": [],
+    "en": []
+   },
+   "status": {
+    "ko": "제안 A~D를 만들었습니다. 화면 속 업체명과 가격, 사례는 예시입니다.",
+    "en": "Proposals A–D are built. Company names, prices and cases on screen are examples."
+   },
+   "links": [],
+   "gallery": [
+    {
+     "src": "assets/case-window-main.jpg",
+     "cap": {
+      "ko": "첫 화면과 휴대폰 화면",
+      "en": "First screen, desktop and phone"
+     }
+    }
+   ],
+   "slug": "window-and-sash"
+  },
+  {
+   "id": "spec-003",
+   "no": "SPEC-003",
+   "title": "FEED RENEWAL",
+   "year": "2026",
+   "cls": {
+    "ko": "웹사이트 리뉴얼 · 스크롤 인터랙션",
+    "en": "Website renewal · Scroll interaction"
+   },
+   "nature": {
+    "ko": "클라이언트 · 마케팅 에이전시",
+    "en": "Client · Marketing agency"
+   },
+   "role": {
+    "ko": "기획, 디자인, 개발",
+    "en": "Planning, design, development"
+   },
+   "tools": "HTML · CSS · JavaScript · Video",
+   "cover": [
+    {
+     "src": "assets/work-factory.webp",
+     "keep": true
+    }
+   ],
+   "summary": {
+    "ko": "한국 브랜드의 해외 인플루언서 캠페인과 제품 발송을 맡는 에이전시의 웹사이트 리뉴얼입니다. 지구본 스크롤, 에디토리얼, 문 열림 인트로, 영상 스크롤까지 방향이 다른 시안을 만들고, 피드백을 받아 수정 시안 D-2까지 다듬었습니다. 화면은 흐리게 처리했습니다.",
+    "en": "A website renewal for an agency that runs overseas influencer campaigns and product shipping for Korean brands. I built drafts in different directions — a globe scroll, an editorial layout, a door-opening intro and a video scroll — and refined them through feedback to revision D-2. Screens are blurred."
+   },
+   "goal": {
+    "ko": "여러 나라 현지 크리에이터와 함께한다는 규모를 첫 화면에서 느끼게 하는 것.",
+    "en": "Make the scale of a many-country creator network felt on the first screen."
+   },
+   "concept": {
+    "ko": "작은 물에서는 한 방울도 색이 된다. 브랜드가 시장에 물드는 과정을 번지는 색으로.",
+    "en": "In small water, one drop becomes colour: a brand spreading into a market, shown as colour bleeding outward."
+   },
+   "process": {
+    "ko": [
+     "스크롤 시안 A(지구본), B(에디토리얼), C(문 열림 인트로)로 방향을 나눠 제안했습니다.",
+     "선택된 방향을 영상 스크롤 시안 D로 옮겼습니다.",
+     "피드백을 반영해 스크롤 없이 영상 모션으로 보는 수정 시안 D-2를 만들었습니다.",
+     "타깃, 규모, 브랜딩, 퍼포먼스, 네트워크 다섯 장면으로 서비스를 풀었습니다."
+    ],
+    "en": [
+     "Proposed three scroll directions: A (globe), B (editorial), C (door-opening intro).",
+     "Moved the chosen direction into a video-scroll draft, D.",
+     "Turned feedback into D-2, a version driven by video motion without scrolling.",
+     "Explained the service in five scenes: target, scale, branding, performance, network."
+    ]
+   },
+   "dropped": {
+    "ko": [],
+    "en": []
+   },
+   "status": {
+    "ko": "수정 시안 D-2까지 진행했습니다.",
+    "en": "Taken through revision D-2."
+   },
+   "links": [],
+   "gallery": [
+    {
+     "src": "assets/case-factory-d2.jpg",
+     "cap": {
+      "ko": "수정 시안 D-2 — 영상 모션",
+      "en": "Revision D-2 — video motion"
+     }
+    },
+    {
+     "src": "assets/case-factory-a.jpg",
+     "cap": {
+      "ko": "시안 A — 지구본 스크롤",
+      "en": "Draft A — globe scroll"
+     }
+    }
+   ],
+   "slug": "feed-renewal"
+  },
+  {
+   "id": "spec-004",
+   "no": "SPEC-004",
+   "title": "WINDOW COMPARE",
+   "year": "2026",
+   "cls": {
+    "ko": "서비스 데모 · 견적 비교",
+    "en": "Service demo · Quote comparison"
+   },
+   "nature": {
+    "ko": "데모 · 가상 데이터",
+    "en": "Demo · Sample data"
+   },
+   "role": {
+    "ko": "기획, 디자인, 개발",
+    "en": "Planning, design, development"
+   },
+   "tools": "HTML · CSS · JavaScript",
+   "cover": [
+    {
+     "src": "assets/work-compare.webp",
+     "keep": true
+    }
+   ],
+   "summary": {
+    "ko": "우리 집 샷시 견적을 같은 기준으로 받아 비교하는 서비스의 데모입니다. 주소, 평형, 교체 범위, 희망 시기를 한 번 고르면 여러 업체가 같은 양식으로 견적을 보내고, 같은 단지 이웃과 함께 공동 교체를 신청할 수도 있습니다.",
+    "en": "A demo of a service for comparing window quotes on the same terms. Pick your address, home size, scope and timing once, and several installers send quotes in the same format; neighbours in the same complex can also join a group replacement."
+   },
+   "goal": {
+    "ko": "업체마다 다른 견적서를 같은 기준으로 놓고 고르게 하는 것.",
+    "en": "Put quotes that all look different on the same footing."
+   },
+   "concept": {
+    "ko": "한 번 요청하고, 같은 양식으로 비교한다.",
+    "en": "Ask once, compare in one format."
+   },
+   "process": {
+    "ko": [
+     "요청 한 번으로 여러 업체에 같은 질문이 가도록 신청 양식을 네 단계로 줄였습니다.",
+     "같은 단지에서 일정 가구가 모이면 단지 단위 견적을 받는 공동 교체를 넣었습니다.",
+     "휴대폰에서 한 손으로 끝까지 고를 수 있게 버튼 크기와 순서를 맞췄습니다."
+    ],
+    "en": [
+     "Cut the request down to four steps so every installer receives the same questions.",
+     "Added group replacement: once enough households in a complex join, quotes come at the complex level.",
+     "Sized and ordered the controls so the whole flow works one-handed on a phone."
+    ]
+   },
+   "dropped": {
+    "ko": [],
+    "en": []
+   },
+   "status": {
+    "ko": "가상 데이터로 만든 데모입니다. 실제 업체와 가격이 아닙니다.",
+    "en": "A demo on sample data; no real installers or prices."
+   },
+   "links": [
+    {
+     "label": {
+      "ko": "데모 보기",
+      "en": "Open the demo"
+     },
+     "href": "https://changho-compare-demo.vercel.app/"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/case-compare-main.jpg",
+     "cap": {
+      "ko": "견적 요청과 공동 교체",
+      "en": "Quote request and group replacement"
+     }
+    }
+   ],
+   "slug": "window-compare"
+  },
+  {
+   "id": "spec-005",
+   "no": "SPEC-005",
+   "title": "2027 NEW YEAR CARD",
+   "year": "2026",
+   "cls": {
+    "ko": "웹앱 · AI · 프로모션",
+    "en": "Web app · AI · Promotion"
+   },
+   "nature": {
+    "ko": "AURA SEOUL 자체 프로모션",
+    "en": "AURA SEOUL promotion"
+   },
+   "role": {
+    "ko": "기획, 그래픽, 디자인, 개발",
+    "en": "Planning, graphics, design, development"
+   },
+   "tools": "Claude API (web search) · Cloudflare Workers · AI image & video tools",
+   "cover": [
+    {
+     "src": "assets/work-newyear.webp",
+     "keep": true
+    }
+   ],
+   "summary": {
+    "ko": "AURA SEOUL의 2027년 연하장입니다. 이름과 태어난 해(가게는 문 연 해)를 넣고 질문 세 개에 한 번씩 누르면, 정미년 덕담과 올해 먼저 해 볼 한 가지, 행운 컬러가 나옵니다. 가게라면 답하는 동안 AI가 공개된 검색 결과를 읽고, 그중 하나를 덕담에 넣습니다. 결과 끝에는 연하장마다 다른 쿠폰 번호와, 손님·거래처에게 보낼 덕담을 대신 써 주는 기능이 있습니다.",
+    "en": "AURA SEOUL’s 2027 New Year card. Enter a name and a birth year (or the year a shop opened), tap once on each of three questions, and you get a greeting for the Year of the Red Sheep, one thing to try first this year, and a lucky colour. For a shop, AI reads public search results while you answer and works one of them into the greeting. The result ends with a coupon code unique to each card and a tool that writes greetings for your customers and partners."
+   },
+   "goal": {
+    "ko": "새해 인사를 받은 사장님이 ‘내 가게 이야기다’라고 느끼게 하는 것.",
+    "en": "Make a shop owner feel the greeting is about their own shop."
+   },
+   "concept": {
+    "ko": "정미년의 붉은 양. 크롬 척추 마디로 만든 양 뿔과 붉은 석산.",
+    "en": "The red sheep of 2027: ram horns made of chrome vertebrae, with red spider lilies."
+   },
+   "process": {
+    "ko": [
+     "메인 그래픽을 먼저 정하고, 그 분위기에 맞춰 화면과 버튼을 설계했습니다.",
+     "입력을 이름, 태어난 해, 한 번씩 누르는 질문 세 개로 줄여 1분 안에 끝나게 했습니다.",
+     "가게만 AI가 공개 검색 결과를 읽고, 실제 검색 결과에 있는 주소가 붙은 문장만 보여 줍니다. 개인은 이름으로 검색하지 않습니다.",
+     "AI 티가 나는 표현을 막는 문체 규칙을 두고, 띠와 가게 나이 한 줄은 직접 쓴 문장으로 채웠습니다.",
+     "하루 호출 상한과 대신 쓸 문장을 두어, AI가 응답하지 않아도 화면이 멈추지 않게 했습니다.",
+     "휴대폰과 컴퓨터 화면을 따로 설계하고, 쿠폰 번호가 상담 신청서로 이어지게 했습니다."
+    ],
+    "en": [
+     "Settled the key graphic first, then designed the screens and buttons in its mood.",
+     "Cut the input to a name, a year and three one-tap questions, so it takes under a minute.",
+     "Only for shops does AI read public search results, and only sentences tied to an address that actually appeared in those results are shown. People are never searched by name.",
+     "Wrote style rules that keep out AI-sounding phrases, and hand-wrote the zodiac and shop-age lines.",
+     "Added a daily call cap and fallback sentences so the screen never stalls if the AI does not answer.",
+     "Designed phone and desktop layouts separately, and carried the coupon code through to the consultation form."
+    ]
+   },
+   "dropped": {
+    "ko": [],
+    "en": []
+   },
+   "status": {
+    "ko": "2026년 12월 발송을 준비하고 있습니다. 메인 그래픽과 인트로 영상은 AI로 만들었습니다.",
+    "en": "Being prepared for a December 2026 send. The key graphic and intro video were made with AI."
+   },
+   "links": [],
+   "gallery": [
+    {
+     "src": "assets/case-newyear-flow.jpg",
+     "cap": {
+      "ko": "휴대폰 — 첫 화면 · 바람 질문 · 결과 (가상의 가게로 시험한 화면)",
+      "en": "Phone — first screen · wish question · result (tested with a fictional shop)"
+     }
+    },
+    {
+     "src": "assets/case-newyear-quiz-desktop.jpg",
+     "cap": {
+      "ko": "컴퓨터 — 왼쪽 운세 카드가 답할 때마다 채워짐",
+      "en": "Desktop — the fortune card on the left fills in with each answer"
+     }
+    },
+    {
+     "src": "assets/case-newyear-desktop.jpg",
+     "cap": {
+      "ko": "컴퓨터 — 결과",
+      "en": "Desktop — result"
+     }
+    }
+   ],
+   "slug": "new-year-card-2027"
+  },
+  {
+   "id": "spec-006",
+   "no": "SPEC-006",
+   "title": "404 BLUE",
+   "year": "2026",
+   "cls": {
+    "ko": "웹앱 · 기록",
+    "en": "Web app · Journaling"
+   },
+   "nature": {
+    "ko": "자체 서비스 · 개발 중",
+    "en": "Own service · In development"
+   },
+   "role": {
+    "ko": "기획, 디자인, 개발",
+    "en": "Planning, design, development"
+   },
+   "tools": "Next.js · Supabase",
+   "cover": [
+    {
+     "src": "assets/work-404blue.webp",
+     "keep": true
+    }
+   ],
+   "summary": {
+    "ko": "‘당신의 우울은 안녕하신가요’. 오늘 얼마나 버거운지 남기고, 지난 기록을 돌아보고, 도움이 필요할 때 바로 연결되는 웹앱입니다. 로그인하지 않아도 쓸 수 있습니다.",
+    "en": "“How is your blue doing?” A web app for noting how heavy today feels, looking back over past entries, and reaching help when it is needed. It works without logging in."
+   },
+   "goal": {
+    "ko": "기록이 부담이 되지 않고, 쓰는 사람이 자기 기록을 통제하게 하는 것.",
+    "en": "Keep recording light, and keep people in control of their own records."
+   },
+   "concept": {
+    "ko": "조용하고 다정한 화면. 오늘 한 번이면 충분하다.",
+    "en": "A quiet, gentle screen. Once today is enough."
+   },
+   "process": {
+    "ko": [
+     "오늘 기록, 자세히 기록하기, 내 기록 보기·고치기·지우기 흐름을 만들었습니다.",
+     "로그인 없이도 쓸 수 있게 하고, 계정과 기록에 대한 동의를 따로 받았습니다.",
+     "지금 많이 힘든 사람이 바로 연결될 수 있도록 상담 전화를 첫 화면에 두었습니다.",
+     "건강 기록을 팔거나 기록으로 광고를 고르지 않는 방향으로 정했습니다."
+    ],
+    "en": [
+     "Built the flows for today’s entry, detailed entries, and viewing, editing and deleting your records.",
+     "Made it usable without an account, with separate consent for accounts and records.",
+     "Put crisis-line numbers on the first screen for people who are struggling right now.",
+     "Ruled out selling health records or targeting ads from them."
+    ]
+   },
+   "dropped": {
+    "ko": [],
+    "en": []
+   },
+   "status": {
+    "ko": "개발 중입니다. 진료처 찾기와 진료 준비는 다음 단계입니다.",
+    "en": "In development. Finding care and preparing for an appointment come next."
+   },
+   "links": [
+    {
+     "label": {
+      "ko": "웹앱 보기",
+      "en": "Open the app"
+     },
+     "href": "https://danguan.vercel.app/"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/case-404blue-main.jpg",
+     "cap": {
+      "ko": "오늘 기록 — 데스크톱과 휴대폰",
+      "en": "Today’s entry — desktop and phone"
+     }
+    }
+   ],
+   "slug": "404-blue"
+  },
+  {
+   "id": "spec-007",
+   "no": "SPEC-007",
+   "title": "GESTURE INVITATION",
+   "year": "2026",
+   "cls": {
+    "ko": "모바일 웹 · 카메라 인터랙션",
+    "en": "Mobile web · Camera interaction"
+   },
+   "nature": {
+    "ko": "프로토타입",
+    "en": "Prototype"
+   },
+   "role": {
+    "ko": "기획, 디자인, 개발",
+    "en": "Planning, design, development"
+   },
+   "tools": "Mobile web · Camera · MediaPipe",
+   "cover": [
+    {
+     "src": "assets/work-gesture.webp",
+     "keep": true
+    }
+   ],
+   "summary": {
+    "ko": "휴대폰 카메라 앞에서 정해진 손동작을 하면 초대장이 열리는 모바일 웹입니다. 카메라 영상은 기기 안에서만 쓰이고 저장하거나 보내지 않습니다.",
+    "en": "A mobile web invitation that opens when you make a set hand gesture in front of the phone camera. Camera video stays on the device and is never saved or sent."
+   },
+   "goal": {
+    "ko": "초대장을 ‘여는’ 순간을 하나의 경험으로 만드는 것.",
+    "en": "Turn the moment of opening an invitation into an experience."
+   },
+   "concept": {
+    "ko": "손짓 한 번에 흩어진 빛이 모여 초대장이 된다.",
+    "en": "One gesture, and scattered light gathers into an invitation."
+   },
+   "process": {
+    "ko": [
+     "카메라로 손동작을 알아보고 초대장이 열리게 했습니다.",
+     "메신저 앱 안 브라우저에서 카메라가 막히는 경우를 위해 기본 브라우저로 여는 안내와 링크 복사를 넣었습니다.",
+     "카메라를 켤 수 없을 때 다시 시도하는 화면을 따로 만들었습니다.",
+     "카메라 영상이 기기 밖으로 나가지 않는다는 점을 첫 화면에 밝혔습니다."
+    ],
+    "en": [
+     "Recognised a hand gesture through the camera to open the invitation.",
+     "Added guidance and a copy-link option for in-app browsers that block the camera.",
+     "Built a separate retry screen for when the camera cannot start.",
+     "Stated on the first screen that camera video never leaves the device."
+    ]
+   },
+   "dropped": {
+    "ko": [],
+    "en": []
+   },
+   "status": {
+    "ko": "프로토타입입니다. 휴대폰에서 열어야 동작합니다.",
+    "en": "A prototype; it works when opened on a phone."
+   },
+   "links": [
+    {
+     "label": {
+      "ko": "휴대폰으로 열기",
+      "en": "Open on a phone"
+     },
+     "href": "https://gesture-invite-proto.vercel.app/"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/case-gesture-start.jpg",
+     "cap": {
+      "ko": "초대장이 열리기 전 화면",
+      "en": "Before the invitation opens"
+     }
+    }
+   ],
+   "slug": "gesture-invitation"
+  },
+  {
+   "id": "spec-008",
+   "no": "SPEC-008",
+   "title": "AURA SEOUL",
+   "year": "2026 —",
+   "cls": {
+    "ko": "브랜드 아이덴티티 · 페르소나",
+    "en": "Brand identity · Personas"
+   },
+   "nature": {
+    "ko": "자체 브랜드",
+    "en": "Self-initiated brand"
+   },
+   "role": {
+    "ko": "브랜드 디렉션, 아이덴티티, 페르소나, 웹",
+    "en": "Brand direction, identity, personas, web"
+   },
+   "tools": "AI image tools · 3D · Web",
+   "cover": [
+    {
+     "src": "assets/work-aura.webp",
+     "keep": true
+    }
+   ],
+   "summary": {
+    "ko": "퍼스널 브랜딩에서 시작해 패션으로 향하는 자체 브랜드. 검정과 은빛, 금속의 질감, 그리고 두 페르소나 SAN과 HEE가 이 세계를 이끕니다.",
+    "en": "A self-initiated brand moving from personal branding toward fashion. Black and silver, metallic texture, and two personas, SAN and HEE, lead the world."
+   },
+   "goal": {
+    "ko": "얼굴 없이도 사람이 느껴지는 브랜드. 이름은 밝히고, 얼굴의 자리에는 손과 화면, 목소리, 그리고 두 페르소나를 세웠습니다.",
+    "en": "A brand that feels human without a face. The name is public; hands, screens, voice and two personas stand where the face would be."
+   },
+   "concept": {
+    "ko": "SAN은 풀뱅 생머리로 언제나 눈을 가리고, HEE는 올백 말총머리에 선글라스를 씁니다. 둘 다 검정 위주의 무채색을 입습니다. 크롬 로고, 별 심볼, 척추뼈처럼 표현된 뱀 아우리가 브랜드의 상징입니다.",
+    "en": "SAN wears straight hair with full bangs that always hide her eyes; HEE wears a slicked-back ponytail and sunglasses. Both dress in black-led monochrome. A chrome logo, a star symbol and Auri, a serpent drawn like a human spine, are the brand marks."
+   },
+   "process": {
+    "ko": [
+     "AURORA 시각 연구와 초기 인물 설정으로 톤을 찾았습니다.",
+     "인물을 SAN과 HEE 두 명으로 다시 정리하고 시각 규칙을 세웠습니다.",
+     "웹 자산을 Web Atelier, Signal, AFTERIMAGE, Digital Studio로 나눠 각각의 사이트로 운영합니다.",
+     "크롬 로고, 별 심볼, 뱀 3D는 직접 제작과 AI·외부 소스를 섞어 만들었고, 그 사실을 공개합니다."
+    ],
+    "en": [
+     "Found the tone through AURORA, an early visual study with its own characters.",
+     "Rebuilt the cast as two personas, SAN and HEE, with written visual rules.",
+     "Split the web assets into Web Atelier, Signal, AFTERIMAGE and Digital Studio, each its own site.",
+     "The chrome logo, star symbol and 3D serpent mix my own work with AI and external sources, and I say so."
+    ]
+   },
+   "dropped": {
+    "ko": [
+     "초기 AURORA 인물 설정 → SAN/HEE로 교체"
+    ],
+    "en": [
+     "The early AURORA characters → replaced by SAN/HEE"
+    ]
+   },
+   "links": [
+    {
+     "label": "auraseoul.kr",
+     "href": "https://auraseoul.kr"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/san-veil.webp",
+     "fit": true,
+     "cap": {
+      "ko": "SAN 변이체",
+      "en": "SAN, variant"
+     }
+    },
+    {
+     "src": "assets/hee-crown.webp",
+     "fit": true,
+     "cap": {
+      "ko": "HEE 변이체",
+      "en": "HEE, variant"
+     }
+    },
+    {
+     "src": "assets/case-aura-auri.jpg",
+     "cap": {
+      "ko": "크롬 뱀 아우리와 워드마크 — 스크롤 마지막 장면",
+      "en": "Auri, the chrome serpent, around the wordmark — the last scroll scene"
+     }
+    }
+   ],
+   "slug": "aura-seoul"
+  },
+  {
+   "id": "spec-009",
+   "no": "SPEC-009",
+   "title": "AFTERIMAGE",
+   "year": "2026",
+   "cls": {
+    "ko": "디지털 패션 · 룩북",
+    "en": "Digital fashion · Lookbook"
+   },
+   "nature": {
+    "ko": "AURA SEOUL 자체 프로젝트",
+    "en": "AURA SEOUL, self-initiated"
+   },
+   "role": {
+    "ko": "기획, 비주얼, 웹 구현",
+    "en": "Concept, visuals, web build"
+   },
+   "tools": "ChatGPT image · Midjourney (motion) · OpenAI Codex · Meshy (tested)",
+   "cover": [
+    {
+     "src": "assets/work-after.webp",
+     "keep": true
+    }
+   ],
+   "summary": {
+    "ko": "가상의 패션 라인을 위한 여섯 룩과 캠페인 아카이브. AI로 생성한 비주얼이며, 사이트에 그 사실을 밝혀 두었습니다.",
+    "en": "Six looks and a campaign archive for a fictional fashion line. AI-generated visuals, disclosed on the site."
+   },
+   "goal": {
+    "ko": "존재하지 않는 옷을, 다가가 들여다볼 수 있는 것처럼 보여주는 것.",
+    "en": "Show garments that do not physically exist as if you could step up and inspect them."
+   },
+   "concept": {
+    "ko": "평면 이미지에 그림자, 기울기, 확대를 더해 쇼룸의 깊이를 만듭니다.",
+    "en": "Depth from flat images: shadow, tilt and zoom turn a page into a room."
+   },
+   "process": {
+    "ko": [
+     "LOOK 01을 Meshy로 3D 모델화해 봤습니다.",
+     "품질과 일정을 보고 2D 입체 쇼룸으로 방향을 바꿨습니다.",
+     "룩마다 그림자를 깔고, 커서에 따라 기울어지는 카드와 확대 보기를 넣었습니다.",
+     "이미지 경계를 다듬고 데스크톱에서 검수했습니다.",
+     "룩북 사이트에 여섯 룩, 캠페인 15컷, 두 페르소나, 그리고 어떤 AI를 어디에 썼는지 밝힌 고지를 한 흐름으로 담았습니다."
+    ],
+    "en": [
+     "Tested a 3D model of LOOK 01 in Meshy.",
+     "Switched to a dimensional 2D showroom based on quality and schedule.",
+     "Added cast shadows, cards that tilt with the cursor, and zoom.",
+     "Cleaned up cut-out edges and checked on desktop.",
+     "Built the lookbook site: six looks, a 15-shot campaign, the two personas, and a notice stating which AI was used where."
+    ]
+   },
+   "dropped": {
+    "ko": [
+     "Meshy 3D 모델로 만드는 쇼룸 (보류)"
+    ],
+    "en": [
+     "A showroom built from Meshy 3D models (on hold)"
+    ]
+   },
+   "status": {
+    "ko": "데스크톱 검수를 마쳤고, 모바일 실기기 검수가 남아 있습니다.",
+    "en": "Desktop review is done; testing on real mobile devices is still to come."
+   },
+   "links": [
+    {
+     "label": {
+      "ko": "룩북 보기",
+      "en": "Visit the lookbook"
+     },
+     "href": "https://auraseoul-afterimage.vercel.app/"
+    },
+    {
+     "label": {
+      "ko": "디지털 쇼룸",
+      "en": "Digital showroom"
+     },
+     "href": "https://auraseoul-digital-showroom.vercel.app/"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/case-after-campaign.jpg",
+     "cap": {
+      "ko": "캠페인 아카이브 — 15컷",
+      "en": "Campaign archive — 15 shots"
+     }
+    },
+    {
+     "src": "assets/case-after-personas.jpg",
+     "cap": {
+      "ko": "두 페르소나, SAN과 HEE",
+      "en": "The two personas, SAN and HEE"
+     }
+    },
+    {
+     "src": "assets/case-after-ai.jpg",
+     "cap": {
+      "ko": "AI 활용 고지 — 도구와 쓰임",
+      "en": "AI notice — tools and where they were used"
+     }
+    }
+   ],
+   "slug": "afterimage"
+  },
+  {
+   "id": "spec-010",
+   "no": "SPEC-010",
+   "title": "BE MY AURA",
+   "year": "2026",
+   "cls": {
+    "ko": "웹 · WebGL · AI 영상",
+    "en": "Web · WebGL · AI film"
+   },
+   "nature": {
+    "ko": "개인 포트폴리오",
+    "en": "Personal portfolio"
+   },
+   "role": {
+    "ko": "아트 디렉션, 디자인 시스템, 웹",
+    "en": "Art direction, design system, web"
+   },
+   "tools": "Claude · Higgsfield (Seedance) · three.js",
+   "cover": [
+    {
+     "src": "assets/work-bma.webp",
+     "keep": true
+    }
+   ],
+   "summary": {
+    "ko": "지금 보고 있는 이 사이트. 무드보드에서 규칙을 세우고, AI 영상과 WebGL 인터랙션을 스크롤 위에 엮었습니다.",
+    "en": "The site you are on. A reference moodboard became a set of design rules, then AI film and WebGL interaction tied to the scroll."
+   },
+   "goal": {
+    "ko": "그로테스크하고 신성한 세계를 첫 화면 하나로 전하면서도, 작업을 보러 온 사람은 길을 잃지 않게 하는 것.",
+    "en": "Deliver a grotesque, sacred world in a single opening screen, while making sure anyone who came for the work can find it fast."
+   },
+   "concept": {
+    "ko": "작업물은 번호가 붙은 표본입니다. 창백한 안개 속의 존재가 관객에게 손을 뻗습니다.",
+    "en": "Every work is a numbered specimen. In a pale fog, a figure reaches toward the viewer."
+   },
+   "process": {
+    "ko": [
+     "레퍼런스 50여 장을 무엇을 보여줄지, 어떤 틀로 보여줄지, 첫 화면을 어떻게 열지의 세 묶음으로 나눴습니다.",
+     "컬러, 타이포, HUD 요소, 하지 말 것을 디자인 규칙 문서로 정리했습니다.",
+     "SAN 이미지로 8초 영상을 생성하고, 97프레임을 스크롤 위치에 연결했습니다.",
+     "영상 위에 얼음 입자와 HUD를 얹어, 커서와 스크롤에 따라 깊이가 생기게 했습니다.",
+     "여러 지점의 화면을 렌더링해 확인하고 고쳤습니다."
+    ],
+    "en": [
+     "Sorted 50+ references into three groups: what to show, what frame to show it in, and how to open the first screen.",
+     "Wrote the design rules: colour, type, HUD elements and what to avoid.",
+     "Generated an 8-second film from the SAN image and tied its 97 frames to the scroll.",
+     "Layered ice motes and a HUD over the film, so the scene gains depth with the cursor and the scroll.",
+     "Rendered key scroll points, checked them and fixed what broke."
+    ]
+   },
+   "dropped": {
+    "ko": [
+     "흰 바탕 3D 히어로 + 실루엣 페르소나",
+     "사이버 HUD + 골격 날개",
+     "흰 배경에서 팔을 펼치는 영상",
+     "인물 앞을 지나가는 3D 뼈 뱀 아우리"
+    ],
+    "en": [
+     "White 3D hero with a silhouette persona",
+     "Cyber HUD with skeletal wings",
+     "Arms-opening film on white",
+     "A 3D bone serpent, Auri, passing in front of the figure"
+    ]
+   },
+   "links": [
+    {
+     "label": {
+      "ko": "메인 화면 보기",
+      "en": "See the opening screen"
+     },
+     "href": "index.html"
+    }
+   ],
+   "gallery": [
+    {
+     "src": "assets/bma-01.jpg",
+     "cap": {
+      "ko": "01 — 안개 속의 SAN",
+      "en": "01 — SAN in the fog"
+     }
+    },
+    {
+     "src": "assets/bma-02.jpg",
+     "cap": {
+      "ko": "02 — 촉수가 펼쳐짐",
+      "en": "02 — Limbs unfurl"
+     }
+    },
+    {
+     "src": "assets/bma-03.jpg",
+     "cap": {
+      "ko": "03 — 손이 화면에 닿음",
+      "en": "03 — The hand reaches you"
+     }
+    }
+   ],
+   "slug": "be-my-aura"
+  }
+ ],
+ "ui": {
+  "back": {
+   "ko": "← 전체 작업",
+   "en": "← All works"
+  },
+  "cls": {
+   "ko": "분류",
+   "en": "Category"
+  },
+  "role": {
+   "ko": "역할",
+   "en": "Role"
+  },
+  "year": {
+   "ko": "기간",
+   "en": "Year"
+  },
+  "nature": {
+   "ko": "성격",
+   "en": "Type"
+  },
+  "tools": {
+   "ko": "도구",
+   "en": "Tools"
+  },
+  "status": {
+   "ko": "상태",
+   "en": "Status"
+  },
+  "goal": {
+   "ko": "목표",
+   "en": "Goal"
+  },
+  "concept": {
+   "ko": "콘셉트",
+   "en": "Concept"
+  },
+  "process": {
+   "ko": "과정",
+   "en": "Process"
+  },
+  "dropped": {
+   "ko": "버려진 시안",
+   "en": "Left behind"
+  },
+  "result": {
+   "ko": "결과",
+   "en": "Result"
+  },
+  "open": {
+   "ko": "표본 열기",
+   "en": "Open specimen"
+  },
+  "prev": {
+   "ko": "이전 표본",
+   "en": "Previous"
+  },
+  "next": {
+   "ko": "다음 표본",
+   "en": "Next"
+  },
+  "noDrop": {
+   "ko": "아직 기록된 시안이 없습니다.",
+   "en": "Nothing recorded yet."
+  },
+  "imgTodo": {
+   "ko": "이미지 추가",
+   "en": "Add image"
+  }
+ }
+}
