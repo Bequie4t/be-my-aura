@@ -199,4 +199,9 @@ os.makedirs(os.path.join(ROOT, 'work'), exist_ok=True)
 open(os.path.join(ROOT, 'work.html'), 'w', encoding='utf-8').write(index_page())
 for i, w in enumerate(W):
     open(os.path.join(ROOT, 'work', w['slug'] + '.html'), 'w', encoding='utf-8').write(detail_page(i))
+# 홈(index.html)의 작업 목록도 같은 데이터로
+ip = os.path.join(ROOT, 'index.html'); H = open(ip, encoding='utf-8').read()
+a = H.index('<ol class="spec-list">'); b = H.index('</ol>', a) + 5
+rows = ''.join(f'\n      <li><a href="work/{w["slug"]}.html" data-img="{w["cover"][0]["src"]}"><span class="meta sig">{w["no"]}</span><span class="serif t">{e(w["title"])}</span>{bi(w["cls"], cls="meta c")}<span class="arrow" aria-hidden="true">→</span></a></li>' for w in W)
+open(ip, 'w', encoding='utf-8').write(H[:a] + '<ol class="spec-list">' + rows + '\n    </ol>' + H[b:])
 print('built work.html +', len(W), 'detail pages')
