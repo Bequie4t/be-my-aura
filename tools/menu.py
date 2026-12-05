@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BE MY AURA 공통 머리: 로딩 화면 + 상단 바 + 전체 화면 목록 메뉴 (2026-12-05, 2차).
 무드: 표본 보관실(Specimen Archive). 창백한 청백색 바탕, Anton 대문자, Instrument Serif 기울임,
-카탈로그 번호(모노), 아치형 액자(성소의 벽감), 재단선(+) 표시.
+카탈로그 번호(모노), 네모 표본 액자, 재단선(+) 표시.
 메뉴 이름은 한국어 화면에서도 영어로 둡니다.
 build.py 가 작업 페이지를 만들 때 쓰고, 직접 실행하면 손으로 쓴 페이지(index/about/commissions/connection)를 갱신합니다.
 """
@@ -24,8 +24,8 @@ PAGES = [
 ]
 ROMAN = ['0', 'I', 'II', 'III', 'IV']
 SIDE = [  # 메뉴 아래 작은 링크: (주소, 이름)
-    ('resume.pdf', 'Résumé (PDF)'),
-    ('Lee-Sanhee-Portfolio-2026.pdf', 'Portfolio (PDF)'),
+    ('Lee-Sanhee-Portfolio-2026.pdf', 'Portfolio PDF · KO'),
+    ('Lee-Sanhee-Portfolio-2026-EN.pdf', 'Portfolio PDF · EN'),
     ('https://auraseoul.kr', 'AURA SEOUL Studio'),
 ]
 NEXT = {'index.html': 'work.html', 'work.html': 'about.html', 'about.html': 'commissions.html',
@@ -43,7 +43,7 @@ def loader():
     names = '|'.join(f"{w['no']} · {w['title']}" for w in _W)
     return (f'<div class="bm-loader" id="bmLoader" aria-hidden="true" data-names="{_h.escape(names, quote=True)}">'
             '<div class="ld-top"><span>BE MY AURA</span><span>Specimen Archive · Lee Sanhee</span></div>'
-            '<div class="ld-niche"><svg viewBox="0 0 200 300" preserveAspectRatio="none"><path d="M1 299V100A99 99 0 0 1 199 100V299Z"/></svg>'
+            '<div class="ld-niche"><svg viewBox="0 0 300 400" preserveAspectRatio="none"><path d="M.5 .5H299.5V399.5H.5Z"/></svg>'
             '<span class="ld-fill" id="bmLdLine"></span><span class="ld-num" id="bmLdNum">000</span></div>'
             '<div class="ld-bot"><span class="ld-k">Now unsealing</span><span class="ld-spec" id="bmLdSpec">SPEC-000 · BE MY AURA</span></div>'
             '<i class="ld-x tl"></i><i class="ld-x tr"></i><i class="ld-x bl"></i><i class="ld-x br"></i></div>\n')
@@ -59,7 +59,7 @@ def bar(up, cur, here=None):
         rows += (f'<li><a href="{up}{f}"{cur_attr} data-k="{k}"><span class="n">{ROMAN[k]}</span>'
                  f'<span class="w">{name}</span><em>{desc}</em>{cnt}</a></li>')
         imgs += f'<img src="{up}{im}" alt="" data-k="{k}" data-cap="{_h.escape(cap, quote=True)}" loading="lazy" decoding="async"{" class=on" if f == cur or (k == 0 and not me) else ""}>'
-    side = ''.join(f'<a href="{h if h.startswith("http") else up + h}"' + (' target="_blank" rel="noopener"' if h.startswith('http') else '') + f'>{name} ↗</a>' for h, name in SIDE)
+    side = ''.join(f'<a href="{h if h.startswith("http") else up + h}"' + (' target="_blank" rel="noopener"' if h.startswith('http') else '') + (' target="_blank" rel="noopener"' if h.endswith('.pdf') else '') + f'>{name} ↗</a>' for h, name in SIDE)
     lang = '<button class="lang" type="button" aria-label="KO EN"><span data-l="ko">KO</span><span data-l="en">EN</span></button>'
     cap0 = next((p[5] for p in PAGES if p[0] == cur), PAGES[0][5])
     return loader() + f'''<header class="bm-bar" id="bmBar">
@@ -72,7 +72,7 @@ def bar(up, cur, here=None):
     <nav class="bm-list" aria-label="Menu"><span class="bm-k">Contents</span><ol>{rows}</ol></nav>
     <figure class="bm-niche" aria-hidden="true"><div class="arch">{imgs}</div><figcaption>{cap0}</figcaption></figure>
   </div>
-  <div class="bm-menu-foot"><span class="links">{side}<a href="https://www.linkedin.com/in/sanhee-lee/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/onewo1" target="_blank" rel="noopener">Behance ↗</a></span><span class="bm-lang"><span>© 2026 Lee Sanhee · Daejeon</span>{lang}</span></div>
+  <div class="bm-menu-foot"><span class="links">{side}<a href="{up}connection.html">Email</a></span><span class="bm-lang"><span>© 2026 Lee Sanhee · Daejeon</span>{lang}</span></div>
 </div>
 '''
 
