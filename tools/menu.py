@@ -16,11 +16,11 @@ FONT_LINKS = '''<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orionca
 
 # (파일, 메뉴 이름, 메뉴 설명, 숫자, 벽감 사진, 사진 설명, 상단 바 제목)
 PAGES = [
-    ('index.html', 'Index', 'The archive, from the beginning', None, 'assets/san-veil.webp', 'SAN · VEILED', 'Specimen Archive'),
-    ('work.html', 'Work', 'Selected specimens', N_WORKS, 'assets/work-bma-still.webp', 'SPEC-009 · BE MY AURA', f'Work — {N_WORKS:02d} specimens'),
-    ('about.html', 'About', 'Lee Sanhee, designer', None, 'assets/sanhee-face-sm.webp', 'SPEC-000 · LEE SANHEE', 'About — Lee Sanhee'),
-    ('commissions.html', 'Commissions', 'Web & brand, made to order', 3, 'assets/work-window.webp', 'SPEC-002 · WINDOW & SASH', 'Commissions — open'),
-    ('connection.html', 'Connection', 'Hiring & collaboration', None, 'assets/hee-crown.webp', 'HEE · CROWNED', 'Connection — open to work'),
+    ('index.html', 'Index', 'Home', None, 'assets/san-veil.webp', 'SAN · VEILED', 'Portfolio'),
+    ('work.html', 'Work', 'Selected work', N_WORKS, 'assets/work-bma-still.webp', 'SPEC-009 · BE MY AURA', f'Work — {N_WORKS:02d}'),
+    ('about.html', 'About', 'Profile & experience', None, 'assets/sanhee-face-sm.webp', 'SPEC-000 · LEE SANHEE', 'About'),
+    ('commissions.html', 'Commissions', 'Packages & quotes', 3, 'assets/work-window.webp', 'SPEC-002 · WINDOW & SASH', 'Commissions'),
+    ('connection.html', 'Connection', 'Hiring & collaboration', None, 'assets/hee-crown.webp', 'HEE · CROWNED', 'Connection'),
 ]
 ROMAN = ['0', 'I', 'II', 'III', 'IV']
 SIDE = [  # 메뉴 아래 작은 링크: (주소, 이름)
@@ -59,7 +59,7 @@ def loader(up=''):
 
 def bar(up, cur, here=None):
     me = next((p for p in PAGES if p[0] == cur), None)
-    here = here or (me[6] if me else 'Specimen Archive')
+    here = here or (me[6] if me else 'Portfolio')
     rows, imgs = '', ''
     for k, (f, name, desc, n, im, cap, _) in enumerate(PAGES):
         cur_attr = ' aria-current="page"' if f == cur else ''

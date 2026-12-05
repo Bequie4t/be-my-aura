@@ -180,8 +180,8 @@
     "en": "Make the scale of a many-country creator network felt on the first screen."
    },
    "concept": {
-    "ko": "작은 물에서는 한 방울도 색이 된다. 브랜드가 시장에 물드는 과정을 번지는 색으로.",
-    "en": "In small water, one drop becomes colour: a brand spreading into a market, shown as colour bleeding outward."
+    "ko": "색이 물에 번지듯 브랜드가 여러 나라 시장으로 퍼지는 모습을 화면 전환으로 보여 줍니다.",
+    "en": "Screen transitions show a brand spreading into markets abroad, like colour spreading in water."
    },
    "process": {
     "ko": [
@@ -345,8 +345,8 @@
     "en": "Keep recording light, and keep people in control of their own records."
    },
    "concept": {
-    "ko": "조용하고 다정한 화면. 오늘 한 번이면 충분하다.",
-    "en": "A quiet, gentle screen. Once today is enough."
+    "ko": "차분한 화면과 짧은 입력. 하루 한 번만 기록해도 되게 했습니다.",
+    "en": "A calm screen and short inputs. Recording once a day is enough."
    },
    "process": {
     "ko": [
@@ -423,8 +423,8 @@
     "en": "Turn the moment of opening an invitation into an experience."
    },
    "concept": {
-    "ko": "손짓 한 번에 흩어진 빛이 모여 초대장이 된다.",
-    "en": "One gesture, and scattered light gathers into an invitation."
+    "ko": "손동작을 하면 흩어져 있던 입자가 모여 초대장이 됩니다.",
+    "en": "A hand gesture gathers scattered particles into the invitation."
    },
    "process": {
     "ko": [
@@ -493,12 +493,12 @@
     }
    ],
    "summary": {
-    "ko": "퍼스널 브랜딩에서 시작해 패션으로 향하는 자체 브랜드. 검정과 은빛, 금속의 질감, 그리고 두 페르소나 SAN과 HEE가 이 세계를 이끕니다.",
-    "en": "A self-initiated brand moving from personal branding toward fashion. Black and silver, metallic texture, and two personas, SAN and HEE, lead the world."
+    "ko": "퍼스널 브랜딩으로 시작해 패션으로 넓혀 가는 자체 브랜드입니다. 검정과 은색, 금속 질감을 쓰고, 두 페르소나 SAN과 HEE가 브랜드를 대신해 등장합니다.",
+    "en": "My own brand, starting from personal branding and moving into fashion. Black, silver and metal textures, with two personas, SAN and HEE, appearing on its behalf."
    },
    "goal": {
-    "ko": "얼굴 없이도 사람이 느껴지는 브랜드. 이름은 밝히고, 얼굴의 자리에는 손과 화면, 목소리, 그리고 두 페르소나를 세웠습니다.",
-    "en": "A brand that feels human without a face. The name is public; hands, screens, voice and two personas stand where the face would be."
+    "ko": "얼굴을 드러내지 않고도 만든 사람이 느껴지는 브랜드를 만드는 것. 이름은 밝히고, 얼굴 대신 손, 화면, 목소리, 두 페르소나를 씁니다.",
+    "en": "A brand where the maker comes through without showing a face. The name is public; hands, screens, a voice and two personas stand in for the face."
    },
    "concept": {
     "ko": "SAN은 풀뱅 생머리로 언제나 눈을 가리고, HEE는 올백 말총머리에 선글라스를 씁니다. 둘 다 검정 위주의 무채색을 입습니다. 크롬 로고, 별 심볼, 척추뼈처럼 표현된 뱀 아우리가 브랜드의 상징입니다.",
@@ -588,12 +588,12 @@
     "en": "Six looks and a campaign archive for a fictional fashion line. AI-generated visuals, disclosed on the site."
    },
    "goal": {
-    "ko": "존재하지 않는 옷을, 다가가 들여다볼 수 있는 것처럼 보여주는 것.",
-    "en": "Show garments that do not physically exist as if you could step up and inspect them."
+    "ko": "실제로 없는 옷을 가까이서 볼 수 있는 것처럼 보여 주는 것.",
+    "en": "To show clothes that don’t exist as if you could look at them up close."
    },
    "concept": {
-    "ko": "평면 이미지에 그림자, 기울기, 확대를 더해 쇼룸의 깊이를 만듭니다.",
-    "en": "Depth from flat images: shadow, tilt and zoom turn a page into a room."
+    "ko": "평면 이미지에 그림자, 기울기, 확대 보기를 더해 쇼룸처럼 보이게 했습니다.",
+    "en": "Shadows, tilt and zoom turn flat images into something like a showroom."
    },
    "process": {
     "ko": [
@@ -689,16 +689,16 @@
     }
    ],
    "summary": {
-    "ko": "지금 보고 있는 이 사이트. 무드보드에서 규칙을 세우고, AI 영상과 WebGL 인터랙션을 스크롤 위에 엮었습니다.",
-    "en": "The site you are on. A reference moodboard became a set of design rules, then AI film and WebGL interaction tied to the scroll."
+    "ko": "지금 보고 있는 이 사이트입니다. 무드보드로 디자인 규칙을 정하고, AI 영상과 WebGL 인터랙션을 스크롤에 연결했습니다.",
+    "en": "The site you are looking at. A mood board set the design rules, and an AI film and WebGL interaction are tied to scroll."
    },
    "goal": {
-    "ko": "그로테스크하고 신성한 세계를 첫 화면 하나로 전하면서도, 작업을 보러 온 사람은 길을 잃지 않게 하는 것.",
-    "en": "Deliver a grotesque, sacred world in a single opening screen, while making sure anyone who came for the work can find it fast."
+    "ko": "첫 화면에서 브랜드 분위기를 전하고, 작업을 보러 온 사람은 바로 작업으로 갈 수 있게 하는 것.",
+    "en": "To set the brand’s mood on the first screen while letting visitors reach the work right away."
    },
    "concept": {
-    "ko": "작업물은 번호가 붙은 표본입니다. 창백한 안개 속의 존재가 관객에게 손을 뻗습니다.",
-    "en": "Every work is a numbered specimen. In a pale fog, a figure reaches toward the viewer."
+    "ko": "작업마다 표본처럼 번호를 붙였습니다. 첫 화면에서는 안개 속 인물이 화면 쪽으로 손을 뻗습니다.",
+    "en": "Each project is numbered like a specimen. On the first screen, a figure in fog reaches toward the viewer."
    },
    "process": {
     "ko": [

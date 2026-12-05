@@ -69,7 +69,7 @@ def nav(up, cur, here=None):
 
 def foot(up):
     return f'''<footer class="foot wrap">
-  <div style="display:grid; gap:6px;"><span class="label">BE MY AURA</span><span class="meta">{bi({'ko': '이산희의 작업 표본 기록 · 2026', 'en': 'A specimen archive by Lee Sanhee · 2026'})}</span></div>
+  <div style="display:grid; gap:6px;"><span class="label">BE MY AURA</span><span class="meta">{bi({'ko': '이산희 포트폴리오 · 2026', 'en': 'Lee Sanhee portfolio · 2026'})}</span></div>
   {M.studio(up)}
 </footer>
 {M.script(up)}<script src="{up}assets/lang.js"></script>
@@ -102,7 +102,7 @@ def commission(up):
 
 # ---------- 정사각 타일 (목록·메인 공용) ----------
 def tile(w, up, lazy=True):
-    return (f'<a class="px-tile px-in" href="{up}work/{w["slug"]}.html" data-k="{group(w)}"><span class="arch">{cover(w, up, lazy)}<span class="go">Open specimen</span></span>'
+    return (f'<a class="px-tile px-in" href="{up}work/{w["slug"]}.html" data-k="{group(w)}"><span class="arch">{cover(w, up, lazy)}<span class="go">View</span></span>'
             f'<span class="lab"><span class="no">{w["no"]}</span><strong>{e(w["title"])}</strong><span class="yr">{e(w["year"])}</span>{bi(w["cls"], "small")}</span></a>')
 
 # ---------- 목록 ----------
@@ -114,13 +114,13 @@ def index_page():
     filt = f'<button type="button" data-f="all" aria-pressed="true">All<sup>{N:02d}</sup></button>' + ''.join(
         f'<button type="button" data-f="{k}" aria-pressed="false">{e(t(v, "en"))}<sup>{cnt[k]:02d}</sup></button>' for k, v in GROUP.items() if cnt[k])
     old = json.dumps({w['id']: w['slug'] for w in W})
-    note = bi({'ko': f'모두 직접 기획하고 만든 작업 {N}개입니다. 작업마다 목표, 과정, 버린 시안, 결과를 기록했습니다. 클라이언트 작업은 업체명과 가격을 흐리게 가렸습니다.',
-               'en': f'{N} pieces, each planned and built by me and recorded with its aim, process, the directions left behind and the result. Client names and prices are blurred.'}, 'p', 'note')
+    note = bi({'ko': f'직접 기획하고 만든 작업 {N}개입니다. 작업마다 목표와 과정, 결과를 적었습니다. 클라이언트 작업은 업체명과 가격을 가렸습니다.',
+               'en': f'{N} projects I planned and built, each with its aim, process and result. Client names and prices are hidden.'}, 'p', 'note')
     return head('작업 · BE MY AURA', f'이산희의 작업 {N}개: 클라이언트 웹 작업, 2027 연하장, 404 BLUE, AURA SEOUL, AFTERIMAGE, BE MY AURA.', 'work.html', 'assets/og.jpg', up) + nav(up, 'work.html') + f"""
 <main>
   <section class="px-work" aria-label="Selected works">
     <header class="px-work-head">
-      <h1><em>Selected</em>Specimens</h1>
+      <h1><em>Selected</em>Work</h1>
       {note}
     </header>
     <div class="px-filter" role="group" aria-label="Filter">{filt}</div>
@@ -129,9 +129,9 @@ def index_page():
   </section>
   <section class="px-statement px-in">
     <span class="k"><b>&#9679;</b> COMMISSION</span>
-    {bi({'ko': '원페이지, 기업 홈페이지, 관리 기능이 있는 사이트를 만듭니다.', 'en': 'One-page sites, company websites and sites with an admin.'}, 'p', 'h')}
-    {bi({'ko': '가격과 진행 방식은 AURA SEOUL 사이트에 있습니다.', 'en': 'Prices and process are on the AURA SEOUL site.'}, 'p')}
-    <div class="px-links"><a class="px-btn red" href="{APPLY}" target="_blank" rel="noopener">{bi({'ko': 'auraseoul.kr에서 상담 신청', 'en': 'Request a consultation'})} ↗</a></div>
+    {bi({'ko': '홈페이지 제작은 30만원부터, 월 유지보수는 30만원부터입니다.', 'en': 'Websites from 300,000 KRW. Monthly care from 300,000 KRW a month.'}, 'p', 'h')}
+    {bi({'ko': '패키지와 견적 요청은 의뢰 페이지에 있습니다.', 'en': 'Packages and quote requests are on the Commissions page.'}, 'p')}
+    <div class="px-links"><a class="px-btn red" href="{up}commissions.html#quote">{bi({'ko': '견적 요청하기', 'en': 'Request a quote'})} →</a></div>
   </section>
 </main>
 <script>
@@ -187,7 +187,7 @@ def detail_page(i):
   {result}
   <nav class="px-pager" aria-label="Other works">
     <a class="side" href="{prev['slug']}.html"><span class="meta">← {prev['no']}</span><strong>{e(prev['title'])}</strong></a>
-    <a class="px-btn red" href="{APPLY}" target="_blank" rel="noopener">{bi(UI['cta'])}</a>
+    <a class="px-btn red" href="{up}commissions.html#quote">{bi(UI['cta'])}</a>
     <a class="side" href="{nxt['slug']}.html"><span class="meta">{nxt['no']} →</span><strong>{e(nxt['title'])}</strong></a>
   </nav>
 </main>
