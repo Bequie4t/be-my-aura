@@ -20,7 +20,7 @@ PAGES = [
     ('work.html', 'Work', 'Selected work', N_WORKS, 'assets/work-bma-still.webp', 'SPEC-009 · BE MY AURA', f'Work — {N_WORKS:02d}'),
     ('about.html', 'About', 'Profile & experience', None, 'assets/sanhee-face-sm.webp', 'SPEC-000 · LEE SANHEE', 'About'),
     ('commissions.html', 'Commissions', 'Packages & quotes', 3, 'assets/work-window.webp', 'SPEC-002 · WINDOW & SASH', 'Commissions'),
-    ('connection.html', 'Connection', 'Hiring & collaboration', None, 'assets/hee-crown.webp', 'HEE · CROWNED', 'Connection'),
+    ('connection.html', 'Connection', 'Email', None, 'assets/hee-crown.webp', 'HEE · CROWNED', 'Connection'),
 ]
 ROMAN = ['0', 'I', 'II', 'III', 'IV']
 SIDE = [  # 메뉴 아래 작은 링크: (주소, 이름)
