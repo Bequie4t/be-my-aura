@@ -19,8 +19,8 @@
       shown += (target - shown) * .16; if (target === 1 && shown > .995) shown = 1;
       var p = Math.round(shown * 100);
       if (p !== lastP) {
-        lastP = p; num.textContent = ('00' + p).slice(-3); line.style.clipPath = 'inset(' + (100 - p) + '% 0 0 0)';
-        if (names.length) spec.textContent = names[Math.min(names.length - 1, Math.floor(shown * names.length))];
+        lastP = p; num.textContent = ('00' + p).slice(-3); line.style.transform = 'scaleX(' + (p / 100) + ')';
+        if (spec && names.length) spec.textContent = names[Math.min(names.length - 1, Math.floor(shown * names.length))];
       }
       if (shown === 1 && el >= MIN) return finish();
       requestAnimationFrame(tick);
@@ -28,9 +28,8 @@
     var finish = function () {
       if (done) return; done = true;
       try { sessionStorage.setItem('bma-seen', '1'); } catch (e) {}
-      L.classList.add('is-done');
-      setTimeout(function () { L.classList.add('is-leaving'); html.classList.remove('bm-loading'); }, 620);
-      setTimeout(function () { L.remove(); }, 1700);
+      setTimeout(function () { L.classList.add('is-leaving'); html.classList.remove('bm-loading'); }, 260);
+      setTimeout(function () { L.remove(); }, 1400);
     };
     requestAnimationFrame(tick);
   })();

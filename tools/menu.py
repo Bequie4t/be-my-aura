@@ -49,12 +49,12 @@ def studio(up):
 
 
 def loader(up=''):
-    names = '|'.join(f"{w['no']} · {w['title']}" for w in _W)
-    return (f'<div class="bm-loader" id="bmLoader" aria-hidden="true" data-names="{_h.escape(names, quote=True)}">'
-            '<span class="ld-glow"></span><span class="ld-sym"><img src="__UP__assets/symbol.webp" alt="" width="401" height="560" decoding="async" fetchpriority="high"><img class="fill" id="bmLdLine" src="__UP__assets/symbol.webp" alt="" width="401" height="560" decoding="async"></span>'
-            '<div class="ld-title"><span class="a">Be my</span> <em class="b">Aura</em></div>'
-            '<p class="ld-sub">Specimen Archive of Lee Sanhee</p>'
-            '<div class="ld-bot"><span class="ld-num" id="bmLdNum">000</span><span class="ld-spec" id="bmLdSpec">SPEC-000 · BE MY AURA</span></div></div>\n').replace('__UP__', up)
+    """로딩 화면: 크롬 심볼 하나 위로 빛이 한 번씩 훑고 지나가고, 아래 가는 선이 불러온 만큼 차오릅니다."""
+    sym = f'{up}assets/symbol.webp'
+    return (f'<div class="bm-loader" id="bmLoader" aria-hidden="true">'
+            f'<div class="ld-in"><span class="ld-sym"><img src="{sym}" alt="" width="401" height="560" decoding="async" fetchpriority="high"><img class="hi" src="{sym}" alt="" width="401" height="560" decoding="async"></span>'
+            '<span class="ld-bar"><i id="bmLdLine"></i></span>'
+            '<span class="ld-row"><span>Be my aura</span><span class="ld-num" id="bmLdNum">000</span></span></div></div>\n')
 
 
 def bar(up, cur, here=None):
