@@ -1,34 +1,35 @@
 #!/usr/bin/env python3
-"""BE MY AURA 공통 머리(상단 바 + 전체 화면 메뉴 + 오른쪽 세로 탭) (2026-12-05).
-구성은 Plus X(plus-ex.com) 방식: 왼쪽 로고 / 가운데 페이지 이름 / 오른쪽 네모 메뉴 버튼, 열면 큰 글씨 메뉴.
+"""BE MY AURA 공통 머리: 로딩 화면 + 상단 바 + 전체 화면 목록 메뉴 (2026-12-05, 2차).
+무드: 표본 보관실(Specimen Archive). 창백한 청백색 바탕, Anton 대문자, Instrument Serif 기울임,
+카탈로그 번호(모노), 아치형 액자(성소의 벽감), 재단선(+) 표시.
 메뉴 이름은 한국어 화면에서도 영어로 둡니다.
 build.py 가 작업 페이지를 만들 때 쓰고, 직접 실행하면 손으로 쓴 페이지(index/about/commissions/connection)를 갱신합니다.
 """
-import os, re, json
+import os, re, json, html as _h
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _W = json.load(open(os.path.join(ROOT, 'data', 'works.json'), encoding='utf-8'))['works']
 N_WORKS = len(_W)
 
 FONT_LINKS = '''<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Instrument+Serif:ital@0;1&display=swap">'''
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">'''
 
-# (파일, 메뉴 이름, 가운데 제목, 숫자 표시)
+# (파일, 메뉴 이름, 메뉴 설명, 숫자, 벽감 사진, 사진 설명, 상단 바 제목)
 PAGES = [
-    ('work.html', 'Work', f'{N_WORKS} Specimens', N_WORKS),
-    ('about.html', 'About', 'Lee Sanhee', None),
-    ('commissions.html', 'Commissions', 'Commissions', 3),
-    ('connection.html', 'Connection', 'Open to work', None),
+    ('index.html', 'Index', 'The archive, from the beginning', None, 'assets/san-veil.webp', 'SAN · VEILED', 'Specimen Archive'),
+    ('work.html', 'Work', 'Selected specimens', N_WORKS, 'assets/work-bma.webp', 'SPEC-009 · BE MY AURA', f'Work — {N_WORKS:02d} specimens'),
+    ('about.html', 'About', 'Lee Sanhee, designer', None, 'assets/sanhee-face.jpg', 'SPEC-000 · LEE SANHEE', 'About — Lee Sanhee'),
+    ('commissions.html', 'Commissions', 'Web & brand, made to order', 3, 'assets/work-window.webp', 'SPEC-002 · WINDOW & SASH', 'Commissions — open'),
+    ('connection.html', 'Connection', 'Hiring & collaboration', None, 'assets/hee-crown.webp', 'HEE · CROWNED', 'Connection — open to work'),
 ]
-SIDE = [  # 오른쪽 작은 메뉴: (주소, 이름, 설명)
-    ('resume.pdf', 'Résumé', 'One page, PDF.'),
-    ('Lee-Sanhee-Portfolio-2026.pdf', 'Portfolio PDF', '12 pages of selected work.'),
-    ('https://auraseoul.kr', 'AURA SEOUL Studio', 'Web & brand commissions, prices and process.'),
+ROMAN = ['0', 'I', 'II', 'III', 'IV']
+SIDE = [  # 메뉴 아래 작은 링크: (주소, 이름)
+    ('resume.pdf', 'Résumé (PDF)'),
+    ('Lee-Sanhee-Portfolio-2026.pdf', 'Portfolio (PDF)'),
+    ('https://auraseoul.kr', 'AURA SEOUL Studio'),
 ]
 NEXT = {'index.html': 'work.html', 'work.html': 'about.html', 'about.html': 'commissions.html',
         'commissions.html': 'connection.html', 'connection.html': 'work.html'}
-TITLE = {'index.html': 'Specimen Archive'}
-
 
 # 로딩 화면: 같은 탭에서 처음 열 때 한 번만. 스크립트가 없거나 움직임 줄이기를 켠 사람에게는 나오지 않습니다.
 LOADER_FLAG = '<script id="bmLoaderFlag">try{if(!sessionStorage.getItem("bma-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("bm-loading");window.__bmT0=Date.now();setTimeout(function(){document.documentElement.classList.remove("bm-loading")},9000)}}catch(e){}</script>'
@@ -39,40 +40,39 @@ def head_links(up):
 
 
 def loader():
-    import html as _h
     names = '|'.join(f"{w['no']} · {w['title']}" for w in _W)
     return (f'<div class="bm-loader" id="bmLoader" aria-hidden="true" data-names="{_h.escape(names, quote=True)}">'
-            '<div class="ld-top"><span class="ld-brand"><i></i>BE MY AURA</span><span class="ld-meta">Specimen Archive · Lee Sanhee</span></div>'
-            '<div class="ld-mid"><span class="ld-k">Now loading</span><span class="ld-spec" id="bmLdSpec">SPEC-000 · BE MY AURA</span></div>'
-            '<div class="ld-bot"><span class="ld-num"><b id="bmLdNum">000</b><sup>%</sup></span><span class="ld-meta">Daejeon, KR · 2026</span></div>'
-            '<span class="ld-line"><i id="bmLdLine"></i></span></div>\n')
+            '<div class="ld-top"><span>BE MY AURA</span><span>Specimen Archive · Lee Sanhee</span></div>'
+            '<div class="ld-niche"><svg viewBox="0 0 200 300" preserveAspectRatio="none"><path d="M1 299V100A99 99 0 0 1 199 100V299Z"/></svg>'
+            '<span class="ld-fill" id="bmLdLine"></span><span class="ld-num" id="bmLdNum">000</span></div>'
+            '<div class="ld-bot"><span class="ld-k">Now unsealing</span><span class="ld-spec" id="bmLdSpec">SPEC-000 · BE MY AURA</span></div>'
+            '<i class="ld-x tl"></i><i class="ld-x tr"></i><i class="ld-x bl"></i><i class="ld-x br"></i></div>\n')
 
 
 def bar(up, cur, here=None):
     me = next((p for p in PAGES if p[0] == cur), None)
-    here = here or (me[2] if me else TITLE.get(cur, 'BE MY AURA'))
-    big = ''
-    for f, name, _, n in PAGES:
+    here = here or (me[6] if me else 'Specimen Archive')
+    rows, imgs = '', ''
+    for k, (f, name, desc, n, im, cap, _) in enumerate(PAGES):
         cur_attr = ' aria-current="page"' if f == cur else ''
-        badge = f'<sup>{n}</sup>' if n else ''
-        big += f'<li><a href="{up}{f}"{cur_attr}><span class="w">{name}</span>{badge}</a></li>'
-    side = ''
-    for href, name, desc in SIDE:
-        ext = href.startswith('http')
-        h = href if ext else up + href
-        side += (f'<li><a href="{h}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}>'
-                 f'<b>{name}</b><span>{desc}</span></a></li>')
+        cnt = f'<span class="c">{n:02d}</span>' if n else '<span class="c"></span>'
+        rows += (f'<li><a href="{up}{f}"{cur_attr} data-k="{k}"><span class="n">{ROMAN[k]}</span>'
+                 f'<span class="w">{name}</span><em>{desc}</em>{cnt}</a></li>')
+        imgs += f'<img src="{up}{im}" alt="" data-k="{k}" data-cap="{_h.escape(cap, quote=True)}" loading="lazy" decoding="async"{" class=on" if f == cur or (k == 0 and not me) else ""}>'
+    side = ''.join(f'<a href="{h if h.startswith("http") else up + h}"' + (' target="_blank" rel="noopener"' if h.startswith('http') else '') + f'>{name} ↗</a>' for h, name in SIDE)
     lang = '<button class="lang" type="button" aria-label="KO EN"><span data-l="ko">KO</span><span data-l="en">EN</span></button>'
+    cap0 = next((p[5] for p in PAGES if p[0] == cur), PAGES[0][5])
     return loader() + f'''<header class="bm-bar" id="bmBar">
-  <a class="bm-brand" href="{up}index.html" aria-label="BE MY AURA home"><i></i><span>BE MY AURA</span></a>
+  <a class="bm-brand" href="{up}index.html" aria-label="BE MY AURA home"><span>BE MY AURA</span><em>Archive 026</em></a>
   <span class="bm-here">{here}</span>
-  <button class="bm-menu-btn" type="button" aria-expanded="false" aria-controls="bmMenu" aria-label="Menu"><span class="bm-lines" aria-hidden="true"></span></button>
+  <button class="bm-menu-btn" type="button" aria-expanded="false" aria-controls="bmMenu"><span class="x" aria-hidden="true"></span><span class="t o">Index</span><span class="t c">Close</span></button>
 </header>
-<a class="bm-tab" href="{up}resume.pdf" target="_blank" rel="noopener"><b>R.</b><span>Résumé</span></a>
 <div class="bm-menu" id="bmMenu" aria-hidden="true">
-  <nav class="bm-big" aria-label="Menu"><ol>{big}</ol></nav>
-  <ul class="bm-side">{side}</ul>
-  <div class="bm-menu-foot"><span class="links"><a href="mailto:alonewd0@gmail.com">Email</a><a href="https://www.linkedin.com/in/sanhee-lee/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/onewo1" target="_blank" rel="noopener">Behance</a><span>© 2026 Lee Sanhee. Daejeon, KR</span></span><span class="bm-lang">Language {lang}</span></div>
+  <div class="bm-menu-in">
+    <nav class="bm-list" aria-label="Menu"><span class="bm-k">Contents</span><ol>{rows}</ol></nav>
+    <figure class="bm-niche" aria-hidden="true"><div class="arch">{imgs}</div><figcaption>{cap0}</figcaption></figure>
+  </div>
+  <div class="bm-menu-foot"><span class="links">{side}<a href="https://www.linkedin.com/in/sanhee-lee/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/onewo1" target="_blank" rel="noopener">Behance ↗</a></span><span class="bm-lang"><span>© 2026 Lee Sanhee · Daejeon</span>{lang}</span></div>
 </div>
 '''
 
@@ -80,8 +80,8 @@ def bar(up, cur, here=None):
 def next_link(up, cur):
     nf = NEXT.get(cur)
     if not nf: return ''
-    n = next(p for p in PAGES if p[0] == nf)
-    return f'''<a class="bm-next" href="{up}{nf}"><span class="k">Next</span><span class="t">{n[1]}<i>→</i></span></a>
+    k, n = next((k, p) for k, p in enumerate(PAGES) if p[0] == nf)
+    return f'''<a class="bm-next" href="{up}{nf}"><span class="k">Next — {ROMAN[k]}</span><span class="t">{n[1]}</span><em>{n[2]}</em></a>
 '''
 
 
@@ -95,11 +95,8 @@ def apply_static(root=ROOT):
         if 'id="bmBar"' in H:
             H = re.sub(r'(?:<div class="bm-loader".*?</div>\n)?<header class="bm-bar" id="bmBar">.*?<div class="bm-menu" id="bmMenu".*?\n</div>\n', lambda m: bar('', f), H, count=1, flags=re.S)
             H = re.sub(r'<a class="bm-next" href="[^"]*">.*?</a>\n', lambda m: next_link('', f), H, count=1, flags=re.S)
-            H = re.sub(r'<script id="bmLoaderFlag">.*?</script>\n', '', H, count=1)
-            if True:
-                H = H.replace('<link rel="stylesheet" href="assets/menu.css">', LOADER_FLAG + '\n<link rel="stylesheet" href="assets/menu.css">', 1)
-            if 'family=Inter+Tight' not in H:
-                H = re.sub(r'<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus.*?\n<link rel="stylesheet" href="assets/menu.css">', lambda m: head_links(''), H, count=1, flags=re.S)
+            H = re.sub(r'<script id="bmLoaderFlag">.*?</script>\n', '', H, flags=re.S)
+            H = re.sub(r'<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus[^\n]*\n.*?<link rel="stylesheet" href="assets/menu.css">', lambda m: head_links(''), H, count=1, flags=re.S)
         else:
             H = re.sub(r'<header class="nav wrap"[^>]*>.*?</header>\n?', '', H, count=1, flags=re.S)
             H = re.sub(r'\n?\s*<nav class="label" aria-label="주 메뉴">.*?</nav>', '', H, count=1, flags=re.S)

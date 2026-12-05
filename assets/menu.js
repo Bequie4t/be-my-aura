@@ -6,20 +6,22 @@
     if (!L || !html.classList.contains('bm-loading')) return;
     var num = document.getElementById('bmLdNum'), line = document.getElementById('bmLdLine'), spec = document.getElementById('bmLdSpec');
     var names = (L.dataset.names || '').split('|').filter(Boolean);
-    var t0 = window.__bmT0 || Date.now(), shown = 0, target = 0, loaded = document.readyState === 'complete', ext = null, done = false, MIN = 1300, MAX = 4500;
+    var t0 = window.__bmT0 || Date.now(), shown = 0, target = 0, loaded = document.readyState === 'complete', ext = null, done = false, MIN = 900, MAX = 3200, lastP = -1;
     window.addEventListener('load', function () { loaded = true; });
     window.addEventListener('bma:progress', function (e) { ext = e.detail; });
     var wantsFrames = !!document.getElementById('loadBar');
     var tick = function () {
       var el = Date.now() - t0;
-      var soft = Math.min(.86, el / 1800);
+      var soft = Math.min(.86, el / 1100);
       target = loaded ? (wantsFrames && ext !== null && ext < 1 && el < MAX ? Math.max(soft, .5 + ext * .5) : 1) : soft;
-      if (wantsFrames && ext === null && loaded && el < 2200) target = Math.max(soft, .9);
+      if (wantsFrames && ext === null && loaded && el < 1600) target = Math.max(soft, .9);
       if (el >= MAX) target = 1;
-      shown += (target - shown) * .12; if (target === 1 && shown > .995) shown = 1;
+      shown += (target - shown) * .16; if (target === 1 && shown > .995) shown = 1;
       var p = Math.round(shown * 100);
-      num.textContent = ('00' + p).slice(-3); line.style.width = p + '%';
-      if (names.length) spec.textContent = names[Math.min(names.length - 1, Math.floor(shown * names.length))];
+      if (p !== lastP) {
+        lastP = p; num.textContent = ('00' + p).slice(-3); line.style.transform = 'scaleY(' + (p / 100) + ')';
+        if (names.length) spec.textContent = names[Math.min(names.length - 1, Math.floor(shown * names.length))];
+      }
       if (shown === 1 && el >= MIN) return finish();
       requestAnimationFrame(tick);
     };
@@ -34,7 +36,7 @@
 
   var root = document.documentElement, bar = document.getElementById('bmBar'), menu = document.getElementById('bmMenu');
   if (bar && menu) {
-    var btn = bar.querySelector('.bm-menu-btn'), links = menu.querySelectorAll('.bm-big a'), lastFocus = null;
+    var btn = bar.querySelector('.bm-menu-btn'), links = menu.querySelectorAll('.bm-list a'), lastFocus = null;
     var setOpen = function (open) {
       root.classList.toggle('bm-open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -43,6 +45,14 @@
       else { menu.setAttribute('inert', ''); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
     };
     menu.setAttribute('inert', '');
+    /* 목차에 손을 올리면 벽감 사진이 바뀝니다 */
+    var nImgs = menu.querySelectorAll('.bm-niche img'), nCap = menu.querySelector('.bm-niche figcaption');
+    links.forEach(function (a) {
+      var show = function () {
+        nImgs.forEach(function (im) { var on = im.dataset.k === a.dataset.k; im.classList.toggle('on', on); if (on && nCap) nCap.textContent = im.dataset.cap; });
+      };
+      a.addEventListener('mouseenter', show); a.addEventListener('focus', show);
+    });
     btn.addEventListener('click', function () { setOpen(!root.classList.contains('bm-open')); });
     document.addEventListener('keydown', function (e) {
       if (!root.classList.contains('bm-open')) return;

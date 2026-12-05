@@ -99,8 +99,8 @@ def commission(up):
 
 # ---------- 정사각 타일 (목록·메인 공용) ----------
 def tile(w, up, lazy=True):
-    return (f'<a class="px-tile" href="{up}work/{w["slug"]}.html" data-k="{group(w)}">{cover(w, up, lazy)}'
-            f'<span class="cap"><span class="no"><b></b>{w["no"]}</span><span><strong>{e(w["title"])}</strong>{bi(w["cls"], "small")}</span></span></a>')
+    return (f'<a class="px-tile px-in" href="{up}work/{w["slug"]}.html" data-k="{group(w)}"><span class="arch">{cover(w, up, lazy)}<span class="go">Open specimen</span></span>'
+            f'<span class="lab"><span class="no">{w["no"]}</span><strong>{e(w["title"])}</strong><span class="yr">{e(w["year"])}</span>{bi(w["cls"], "small")}</span></a>')
 
 # ---------- 목록 ----------
 def index_page():
@@ -108,18 +108,19 @@ def index_page():
     N = len(W)
     tiles = ''.join('\n      ' + tile(w, up, lazy=k > 2) for k, w in enumerate(W))
     cnt = {g: sum(1 for w in W if group(w) == g) for g in GROUP}
-    filt = f'<button type="button" data-f="all" aria-pressed="true">All<sup>{N}</sup></button>' + ''.join(
-        f'<button type="button" data-f="{k}" aria-pressed="false">{e(t(v, "en"))}<sup>{cnt[k]}</sup></button>' for k, v in GROUP.items() if cnt[k])
+    filt = f'<button type="button" data-f="all" aria-pressed="true">All<sup>{N:02d}</sup></button>' + ''.join(
+        f'<button type="button" data-f="{k}" aria-pressed="false">{e(t(v, "en"))}<sup>{cnt[k]:02d}</sup></button>' for k, v in GROUP.items() if cnt[k])
     old = json.dumps({w['id']: w['slug'] for w in W})
     note = bi({'ko': f'모두 직접 기획하고 만든 작업 {N}개입니다. 작업마다 목표, 과정, 버린 시안, 결과를 기록했습니다. 클라이언트 작업은 업체명과 가격을 흐리게 가렸습니다.',
                'en': f'{N} pieces, each planned and built by me and recorded with its aim, process, the directions left behind and the result. Client names and prices are blurred.'}, 'p', 'note')
     return head('작업 · BE MY AURA', f'이산희의 작업 {N}개: 클라이언트 웹 작업, 2027 연하장, 404 BLUE, AURA SEOUL, AFTERIMAGE, BE MY AURA.', 'work.html', 'assets/og.jpg', up) + nav(up, 'work.html') + f"""
 <main>
   <section class="px-work" aria-label="Selected works">
-    <div class="px-filter" role="group" aria-label="Filter">
-      {filt}
+    <header class="px-work-head">
+      <h1><em>Selected</em>Specimens</h1>
       {note}
-    </div>
+    </header>
+    <div class="px-filter" role="group" aria-label="Filter">{filt}</div>
     <div class="px-tiles">{tiles}
     </div>
   </section>
@@ -152,34 +153,34 @@ def detail_page(i):
     links = ''.join(f'<a class="px-btn" href="{e(l["href"] if ext(l["href"]) else up + l["href"])}"' + (' target="_blank" rel="noopener"' if ext(l["href"]) else '') + f'>{bi(l["label"])} ↗</a>' for l in w.get('links', []))
     gal = [g for g in w['gallery'] if g.get('src')]
     first = gal[0] if gal else None
-    hero = (f'<figure class="px-hero">{img(first["src"], t(first["cap"]), up, "fit" if first.get("fit") else "", lazy=False)}'
+    hero = (f'<figure class="px-hero px-x">{img(first["src"], t(first["cap"]), up, "fit" if first.get("fit") else "", lazy=False)}'
             f'<figcaption><span>{w["no"]} · VIEW 01</span>{bi(first["cap"])}</figcaption></figure>') if first else ''
     rest = gal[1:]
     cells = [('goal', bi(w['goal'], 'p')), ('concept', bi(w['concept'], 'p')), ('process', lst(w['process']))]
     if dropped: cells.append(('dropped', lst(w['dropped'])))
-    grid = ''.join(f'<div class="px-cell px-in"><span class="dot"></span><h3>{bi(UI[k])}<span class="en">{EN_SUB[k]}</span></h3>{body}</div>' for k, body in cells)
-    if len(cells) % 2: grid += '<div class="px-cell" aria-hidden="true"></div>'
-    g = ''.join(f'<figure class="px-in">{img(x["src"], t(x["cap"]), up, "fit" if x.get("fit") else "")}<figcaption><span>{w["no"]} · VIEW {k + 2:02d}</span>{bi(x["cap"])}</figcaption></figure>' for k, x in enumerate(rest))
+    RN = ['I', 'II', 'III', 'IV', 'V']
+    grid = ''.join(f'<section class="px-in"><h3><span class="r">{RN[n]}.</span>{bi(UI[k], "span", "ko")}<span class="en">{EN_SUB[k]}</span></h3><div>{body}</div></section>' for n, (k, body) in enumerate(cells))
+    g = ''.join(f'<figure class="px-in px-x">{img(x["src"], t(x["cap"]), up, "fit" if x.get("fit") else "")}<figcaption><span>{w["no"]} · VIEW {k + 2:02d}</span>{bi(x["cap"])}</figcaption></figure>' for k, x in enumerate(rest))
     result = ''
     if g or links:
-        result = (f'<div class="px-sec-title px-in"><span class="k">{w["no"]} · RESULT</span>{bi(UI["result"], "h2")}</div>'
+        result = (f'<div class="px-sec-title px-in"><span class="k">{w["no"]} · RESULT</span><h2>The result</h2></div>'
                   + (f'<div class="px-gal">{g}</div>' if g else '') + (f'<div class="px-links">{links}</div>' if links else ''))
     title = f"{w['title']} · BE MY AURA"
     desc = t(w['summary'])[:150]
     og = (first or w['cover'][0])['src']
-    howto = bi({'ko': '어떻게 만들었는지', 'en': 'How it was made'}, 'h2')
+    howto = '<h2>How it was made</h2>'
     return head(title, desc, f"work/{w['slug']}.html", og, up) + nav(up, 'work.html', f"Work / {w['no']}") + f"""
 <main class="px-case">
   <header class="px-case-head">
     <a class="px-back" href="{up}work.html">← All works</a>
-    <div class="k"><b>&#9679;</b> {w['no']} / {len(W):03d} · {bi(w['cls'])}</div>
+    <div><div class="px-k"><b>&#9679;</b> {w['no']} / {len(W):03d} · {bi(w['cls'])}</div>
     <h1>{e(w['title'])}</h1>
-    {bi(w['summary'], 'p', 'lead')}
+    {bi(w['summary'], 'p', 'lead')}</div>
+    <dl class="px-spec">{spec}</dl>
   </header>
-  <dl class="px-spec">{spec}</dl>
   {hero}
   <div class="px-sec-title px-in"><span class="k">{w['no']} · RECORD</span>{howto}</div>
-  <div class="px-grid">{grid}</div>
+  <div class="px-rec">{grid}</div>
   {result}
   <nav class="px-pager" aria-label="Other works">
     <a class="side" href="{prev['slug']}.html"><span class="meta">← {prev['no']}</span><strong>{e(prev['title'])}</strong></a>
