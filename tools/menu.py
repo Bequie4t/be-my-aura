@@ -7,7 +7,8 @@ build.py 가 작업 페이지를 만들 때 쓰고, 직접 실행하면 손으�
 import os, re, json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-N_WORKS = len(json.load(open(os.path.join(ROOT, 'data', 'works.json'), encoding='utf-8'))['works'])
+_W = json.load(open(os.path.join(ROOT, 'data', 'works.json'), encoding='utf-8'))['works']
+N_WORKS = len(_W)
 
 FONT_LINKS = '''<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Instrument+Serif:ital@0;1&display=swap">'''
@@ -29,8 +30,22 @@ NEXT = {'index.html': 'work.html', 'work.html': 'about.html', 'about.html': 'com
 TITLE = {'index.html': 'Specimen Archive'}
 
 
+# 로딩 화면: 같은 탭에서 처음 열 때 한 번만. 스크립트가 없거나 움직임 줄이기를 켠 사람에게는 나오지 않습니다.
+LOADER_FLAG = '<script id="bmLoaderFlag">try{if(!sessionStorage.getItem("bma-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("bm-loading");window.__bmT0=Date.now();setTimeout(function(){document.documentElement.classList.remove("bm-loading")},9000)}}catch(e){}</script>'
+
+
 def head_links(up):
-    return f'{FONT_LINKS}\n<link rel="stylesheet" href="{up}assets/menu.css">'
+    return f'{LOADER_FLAG}\n{FONT_LINKS}\n<link rel="stylesheet" href="{up}assets/menu.css">'
+
+
+def loader():
+    import html as _h
+    names = '|'.join(f"{w['no']} · {w['title']}" for w in _W)
+    return (f'<div class="bm-loader" id="bmLoader" aria-hidden="true" data-names="{_h.escape(names, quote=True)}">'
+            '<div class="ld-top"><span class="ld-brand"><i></i>BE MY AURA</span><span class="ld-meta">Specimen Archive · Lee Sanhee</span></div>'
+            '<div class="ld-mid"><span class="ld-k">Now loading</span><span class="ld-spec" id="bmLdSpec">SPEC-000 · BE MY AURA</span></div>'
+            '<div class="ld-bot"><span class="ld-num"><b id="bmLdNum">000</b><sup>%</sup></span><span class="ld-meta">Daejeon, KR · 2026</span></div>'
+            '<span class="ld-line"><i id="bmLdLine"></i></span></div>\n')
 
 
 def bar(up, cur, here=None):
@@ -48,7 +63,7 @@ def bar(up, cur, here=None):
         side += (f'<li><a href="{h}"{" target=\"_blank\" rel=\"noopener\"" if ext else ""}>'
                  f'<b>{name}</b><span>{desc}</span></a></li>')
     lang = '<button class="lang" type="button" aria-label="KO EN"><span data-l="ko">KO</span><span data-l="en">EN</span></button>'
-    return f'''<header class="bm-bar" id="bmBar">
+    return loader() + f'''<header class="bm-bar" id="bmBar">
   <a class="bm-brand" href="{up}index.html" aria-label="BE MY AURA home"><i></i><span>BE MY AURA</span></a>
   <span class="bm-here">{here}</span>
   <button class="bm-menu-btn" type="button" aria-expanded="false" aria-controls="bmMenu" aria-label="Menu"><span class="bm-lines" aria-hidden="true"></span></button>
@@ -78,8 +93,11 @@ def apply_static(root=ROOT):
     for f in ['index.html', 'about.html', 'commissions.html', 'connection.html']:
         p = os.path.join(root, f); H = open(p, encoding='utf-8').read()
         if 'id="bmBar"' in H:
-            H = re.sub(r'<header class="bm-bar" id="bmBar">.*?<div class="bm-menu" id="bmMenu".*?\n</div>\n', lambda m: bar('', f), H, count=1, flags=re.S)
+            H = re.sub(r'(?:<div class="bm-loader".*?</div>\n)?<header class="bm-bar" id="bmBar">.*?<div class="bm-menu" id="bmMenu".*?\n</div>\n', lambda m: bar('', f), H, count=1, flags=re.S)
             H = re.sub(r'<a class="bm-next" href="[^"]*">.*?</a>\n', lambda m: next_link('', f), H, count=1, flags=re.S)
+            H = re.sub(r'<script id="bmLoaderFlag">.*?</script>\n', '', H, count=1)
+            if True:
+                H = H.replace('<link rel="stylesheet" href="assets/menu.css">', LOADER_FLAG + '\n<link rel="stylesheet" href="assets/menu.css">', 1)
             if 'family=Inter+Tight' not in H:
                 H = re.sub(r'<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus.*?\n<link rel="stylesheet" href="assets/menu.css">', lambda m: head_links(''), H, count=1, flags=re.S)
         else:

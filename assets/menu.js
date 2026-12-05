@@ -1,5 +1,37 @@
 /* BE MY AURA — 상단 바 + 전체 화면 메뉴 + 스크롤 등장 + 작업 분류 (2026-12-05) */
 (function () {
+  /* 로딩 화면: 실제로 불러온 만큼 숫자가 오르고, 다 되면 위로 걷힙니다 */
+  (function () {
+    var html = document.documentElement, L = document.getElementById('bmLoader');
+    if (!L || !html.classList.contains('bm-loading')) return;
+    var num = document.getElementById('bmLdNum'), line = document.getElementById('bmLdLine'), spec = document.getElementById('bmLdSpec');
+    var names = (L.dataset.names || '').split('|').filter(Boolean);
+    var t0 = window.__bmT0 || Date.now(), shown = 0, target = 0, loaded = document.readyState === 'complete', ext = null, done = false, MIN = 1300, MAX = 4500;
+    window.addEventListener('load', function () { loaded = true; });
+    window.addEventListener('bma:progress', function (e) { ext = e.detail; });
+    var wantsFrames = !!document.getElementById('loadBar');
+    var tick = function () {
+      var el = Date.now() - t0;
+      var soft = Math.min(.86, el / 1800);
+      target = loaded ? (wantsFrames && ext !== null && ext < 1 && el < MAX ? Math.max(soft, .5 + ext * .5) : 1) : soft;
+      if (wantsFrames && ext === null && loaded && el < 2200) target = Math.max(soft, .9);
+      if (el >= MAX) target = 1;
+      shown += (target - shown) * .12; if (target === 1 && shown > .995) shown = 1;
+      var p = Math.round(shown * 100);
+      num.textContent = ('00' + p).slice(-3); line.style.width = p + '%';
+      if (names.length) spec.textContent = names[Math.min(names.length - 1, Math.floor(shown * names.length))];
+      if (shown === 1 && el >= MIN) return finish();
+      requestAnimationFrame(tick);
+    };
+    var finish = function () {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('bma-seen', '1'); } catch (e) {}
+      L.classList.add('is-leaving'); html.classList.remove('bm-loading');
+      setTimeout(function () { L.remove(); }, 1000);
+    };
+    requestAnimationFrame(tick);
+  })();
+
   var root = document.documentElement, bar = document.getElementById('bmBar'), menu = document.getElementById('bmMenu');
   if (bar && menu) {
     var btn = bar.querySelector('.bm-menu-btn'), links = menu.querySelectorAll('.bm-big a'), lastFocus = null;

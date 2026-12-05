@@ -243,9 +243,11 @@ html[lang="en"] .statement { font-family: var(--f-serif); font-style: italic; fo
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Instrument+Serif:ital@0;1&display=swap">
+<script id="bmLoaderFlag">try{if(!sessionStorage.getItem("bma-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("bm-loading");window.__bmT0=Date.now();setTimeout(function(){document.documentElement.classList.remove("bm-loading")},9000)}}catch(e){}</script>
 <link rel="stylesheet" href="assets/menu.css">
 </head>
 <body>
+<div class="bm-loader" id="bmLoader" aria-hidden="true" data-names="SPEC-001 · HOLIDAY|SPEC-002 · WINDOW &amp; SASH|SPEC-003 · FEED RENEWAL|SPEC-004 · 2027 NEW YEAR CARD|SPEC-005 · 404 BLUE|SPEC-006 · GESTURE INVITATION|SPEC-007 · AURA SEOUL|SPEC-008 · AFTERIMAGE|SPEC-009 · BE MY AURA"><div class="ld-top"><span class="ld-brand"><i></i>BE MY AURA</span><span class="ld-meta">Specimen Archive · Lee Sanhee</span></div><div class="ld-mid"><span class="ld-k">Now loading</span><span class="ld-spec" id="bmLdSpec">SPEC-000 · BE MY AURA</span></div><div class="ld-bot"><span class="ld-num"><b id="bmLdNum">000</b><sup>%</sup></span><span class="ld-meta">Daejeon, KR · 2026</span></div><span class="ld-line"><i id="bmLdLine"></i></span></div>
 <header class="bm-bar" id="bmBar">
   <a class="bm-brand" href="index.html" aria-label="BE MY AURA home"><i></i><span>BE MY AURA</span></a>
   <span class="bm-here">Specimen Archive</span>
@@ -491,7 +493,7 @@ function start() {
     $('loading').hidden = false;
     const order = []; [8, 4, 2, 1].forEach((st) => { for (let k = 0; k < srcs.length; k += st) if (!order.includes(k)) order.push(k); }); // 거친 순서로 먼저
     order.forEach((i) => { const src = srcs[i]; const im = new Image(); im.decoding = 'async'; im.onload = () => {
-      frameImgs[i] = im; loaded++; $('loadBar').style.width = `${loaded / srcs.length * 100}%`;
+      frameImgs[i] = im; loaded++; $('loadBar').style.width = `${loaded / srcs.length * 100}%`; window.dispatchEvent(new CustomEvent('bma:progress', { detail: loaded / srcs.length }));
       if (i === 0) { U.img.value.set(im.width, im.height); showFrame(0, true); }
       if (loaded === srcs.length) { $('loading').hidden = true; } }; im.src = src; });
   }

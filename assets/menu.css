@@ -264,3 +264,28 @@ body.page .btn.solid { background: var(--px-ink); }
   .bm-bar, .bm-menu, .bm-big a, .bm-side, .px-in, .px-tile img { transition: none !important; }
   .px-in { opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   로딩 화면 — 같은 탭에서 처음 열 때 한 번
+   ========================================================= */
+.bm-loader { display: none; }
+html.bm-loading { overflow: hidden; }
+html.bm-loading .bm-loader, .bm-loader.is-leaving {
+  position: fixed; inset: 0; z-index: 2000; display: grid; grid-template-rows: auto 1fr auto;
+  padding: calc(28px + env(safe-area-inset-top, 0px)) max(28px, env(safe-area-inset-right, 0px)) calc(30px + env(safe-area-inset-bottom, 0px)) max(28px, env(safe-area-inset-left, 0px));
+  background: var(--px-paper); color: var(--px-ink); font-family: var(--f-grot); clip-path: inset(0 0 0 0);
+}
+.bm-loader.is-leaving { clip-path: inset(0 0 100% 0); transition: clip-path .9s cubic-bezier(.76, 0, .24, 1); }
+.bm-loader .ld-top, .bm-loader .ld-bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.bm-loader .ld-brand { display: inline-flex; align-items: center; gap: 10px; font: 800 15px/1 var(--f-grot); letter-spacing: -.01em; }
+.bm-loader .ld-brand i { width: 9px; height: 9px; border-radius: 50%; background: var(--px-red); animation: bmBlink 1s steps(2, jump-none) infinite; }
+.bm-loader .ld-meta { font: 500 10.5px/1.4 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--px-mute); text-align: right; }
+.bm-loader .ld-mid { align-self: center; justify-self: center; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.bm-loader .ld-k { font: 500 10.5px/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--px-mute); }
+.bm-loader .ld-spec { font: 700 clamp(15px, 1.4vw, 19px)/1.2 var(--f-grot); letter-spacing: -.01em; white-space: nowrap; }
+.bm-loader .ld-num { display: inline-flex; align-items: flex-start; font: 800 clamp(96px, 19vw, 300px)/.8 var(--f-grot); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.bm-loader .ld-num sup { margin: .06em 0 0 .08em; font-size: .16em; letter-spacing: 0; color: var(--px-red); }
+.bm-loader .ld-line { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(13, 17, 20, .08); }
+.bm-loader .ld-line i { display: block; height: 100%; width: 0; background: var(--px-red); }
+@keyframes bmBlink { 50% { opacity: 0; } }
+@media (max-width: 760px) { .bm-loader .ld-top .ld-meta { display: none; } .bm-loader .ld-bot { flex-direction: column; align-items: flex-start; } .bm-loader .ld-bot .ld-meta { text-align: left; } }
