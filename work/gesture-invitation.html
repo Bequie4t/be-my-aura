@@ -20,12 +20,21 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="../assets/menu.css">
 </head>
 <body class="page">
-<header class="nav wrap">
-  <a class="brand label" href="../index.html"><i></i>BE MY AURA</a>
-  <nav class="label" aria-label="주 메뉴" data-ko-label="주 메뉴" data-en-label="Main"><a href="../work.html" aria-current="page"><span data-ko="작업" data-en="Work">작업</span></a><a href="../about.html"><span data-ko="소개" data-en="About">소개</span></a><a href="../commissions.html"><span data-ko="의뢰" data-en="Commission">의뢰</span></a><a href="../connection.html"><span data-ko="연락" data-en="Contact">연락</span></a><button class="lang" type="button" aria-label="KO EN 언어 바꾸기"><span data-l="ko">KO</span><span data-l="en">EN</span></button></nav>
+<header class="bm-bar" id="bmBar">
+  <a class="bm-brand" href="../index.html"><i></i>BE MY AURA</a>
+  <span class="bm-here"><b>(01)</b> Work / SPEC-007</span>
+  <div class="bm-right"><button class="lang" type="button" aria-label="KO EN"><span data-l="ko">KO</span><span data-l="en">EN</span></button><button class="bm-menu-btn" type="button" aria-expanded="false" aria-controls="bmMenu"><span class="bm-t"><span>Menu</span><span>Close</span></span><span class="bm-lines" aria-hidden="true"></span></button></div>
 </header>
+<div class="bm-menu" id="bmMenu" aria-hidden="true">
+  <nav aria-label="Menu"><ol><li><a href="../index.html" data-peek="00" data-cap="SPEC-010 · BE MY AURA"><em>00</em><b>Index</b><small>Specimen archive</small></a></li><li><a href="../work.html" aria-current="page" data-peek="01" data-cap="SPEC-008 · AURA SEOUL"><em>01</em><b>Work</b><small>Selected works 01—10</small></a></li><li><a href="../about.html" data-peek="02" data-cap="SPEC-000 · LEE SANHEE"><em>02</em><b>About</b><small>Lee Sanhee · Résumé</small></a></li><li><a href="../commissions.html" data-peek="03" data-cap="SPEC-002 · WINDOW & SASH"><em>03</em><b>Commissions</b><small>Web & brand projects</small></a></li><li><a href="../connection.html" data-peek="04" data-cap="AURA SEOUL · SAN"><em>04</em><b>Connection</b><small>Hiring & collaboration</small></a></li></ol></nav>
+  <div class="bm-peek" aria-hidden="true" data-cap="SPEC-008 · AURA SEOUL"><span class="bm-frame"></span><img src="../assets/work-bma.webp" alt="" data-k="00" loading="lazy" decoding="async"><img src="../assets/work-aura.webp" alt="" data-k="01" loading="lazy" decoding="async" class=on><img src="../assets/sanhee-face.jpg" alt="" data-k="02" loading="lazy" decoding="async"><img src="../assets/work-window.webp" alt="" data-k="03" loading="lazy" decoding="async"><img src="../assets/san-veil.webp" alt="" data-k="04" loading="lazy" decoding="async"></div>
+  <div class="bm-menu-foot"><span>Lee Sanhee — Brand &amp; Visual Designer · Daejeon, KR</span><span class="links"><a href="mailto:alonewd0@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/sanhee-lee/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/onewo1" target="_blank" rel="noopener">Behance ↗</a></span><span class="lang-m"><button class="lang" type="button" aria-label="KO EN"><span data-l="ko">KO</span><span data-l="en">EN</span></button></span></div>
+</div>
 
 <main class="wrap case">
   <nav class="crumbs label" aria-label="작업 위치"><a href="../work.html"><span data-ko="← 전체 작업" data-en="← All works">← 전체 작업</span></a><span class="meta"><b class="sig">SPEC-007</b> / 010</span></nav>
@@ -49,6 +58,7 @@
   <div style="display:grid; gap:6px;"><span class="label">BE MY AURA</span><span class="meta"><span data-ko="이산희의 작업 표본 기록 · 2026" data-en="A specimen archive by Lee Sanhee · 2026">이산희의 작업 표본 기록 · 2026</span></span></div>
   <div style="display:grid; gap:6px; justify-items:end;"><div class="code" aria-hidden="true"></div><span class="meta">0713 2026 0026</span></div>
 </footer>
+<script src="../assets/menu.js"></script>
 <script src="../assets/lang.js"></script>
 </body>
 </html>

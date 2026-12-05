@@ -3,7 +3,9 @@
 data/works.json 을 읽어 work.html(목록)과 work/<slug>.html(작업별 상세)을 만듭니다.
 작업을 고치거나 더하려면 data/works.json 만 고치고:  python3 tools/build.py
 """
-import json, html, os
+import json, html, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import menu as M
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, 'data', 'works.json'), encoding='utf-8'))
 W, UI = D['works'], D['ui']
@@ -58,26 +60,20 @@ def head(title, desc, path, img, up):
 <link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="{FONTS}"></noscript>
 <link rel="stylesheet" href="{up}assets/site.css">
+{M.head_links(up)}
 </head>
 <body class="page">
 '''
 
-def nav(up, cur):
-    items = [('work.html', {'ko': '작업', 'en': 'Work'}), ('about.html', {'ko': '소개', 'en': 'About'}),
-             ('commissions.html', {'ko': '의뢰', 'en': 'Commission'}), ('connection.html', {'ko': '연락', 'en': 'Contact'})]
-    links = ''.join(f'<a href="{up}{h}"{" aria-current=\"page\"" if h == cur else ""}>{bi(l)}</a>' for h, l in items)
-    return f'''<header class="nav wrap">
-  <a class="brand label" href="{up}index.html"><i></i>BE MY AURA</a>
-  <nav class="label" aria-label="주 메뉴" data-ko-label="주 메뉴" data-en-label="Main">{links}<button class="lang" type="button" aria-label="KO EN 언어 바꾸기"><span data-l="ko">KO</span><span data-l="en">EN</span></button></nav>
-</header>
-'''
+def nav(up, cur, here=None):
+    return M.bar(up, cur, here)
 
 def foot(up):
     return f'''<footer class="foot wrap">
   <div style="display:grid; gap:6px;"><span class="label">BE MY AURA</span><span class="meta">{bi({'ko': '이산희의 작업 표본 기록 · 2026', 'en': 'A specimen archive by Lee Sanhee · 2026'})}</span></div>
   <div style="display:grid; gap:6px; justify-items:end;"><div class="code" aria-hidden="true"></div><span class="meta">0713 2026 0026</span></div>
 </footer>
-<script src="{up}assets/lang.js"></script>
+{M.script(up)}<script src="{up}assets/lang.js"></script>
 </body>
 </html>
 '''
@@ -142,7 +138,7 @@ document.querySelectorAll('.filters button').forEach(function (b) {{ b.addEventL
   document.querySelectorAll('#cards .card').forEach(function (c) {{ c.hidden = f !== 'all' && c.dataset.g !== f; }});
 }}); }});
 </script>
-''' + foot(up)
+''' + M.next_link(up, 'work.html') + foot(up)
 
 # ---------- 상세 ----------
 def detail_page(i):
@@ -174,7 +170,7 @@ def detail_page(i):
     title = f"{w['title']} · BE MY AURA"
     desc = t(w['summary'])[:150]
     og = (first or w['cover'][0])['src']
-    return head(title, desc, f"work/{w['slug']}.html", og, up) + nav(up, 'work.html') + f'''
+    return head(title, desc, f"work/{w['slug']}.html", og, up) + nav(up, 'work.html', f"<b>(01)</b> Work / {w['no']}") + f'''
 <main class="wrap case">
   <nav class="crumbs label" aria-label="작업 위치"><a href="{up}work.html">{bi(UI['back'])}</a><span class="meta"><b class="sig">{w['no']}</b> / {len(W):03d}</span></nav>
   <header class="case-head">
