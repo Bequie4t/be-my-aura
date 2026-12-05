@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>작업 의뢰 · BE MY AURA</title>
-<meta name="description" content="AURA SEOUL 홈페이지 제작 패키지(30만원부터)와 월 유지보수. 이메일로 견적을 요청할 수 있습니다.">
+<meta name="description" content="AURA SEOUL 브랜드 사이트·회사 홈페이지·쇼핑몰 제작(30만원부터)과 월 유지보수. 이메일로 견적을 요청할 수 있습니다.">
 <meta name="theme-color" content="#E6EBEE">
 <meta property="og:type" content="website">
 <meta property="og:title" content="작업 의뢰 — 이산희">
-<meta property="og:description" content="AURA SEOUL 홈페이지 제작 패키지(30만원부터)와 월 유지보수. 이메일로 견적을 요청할 수 있습니다.">
+<meta property="og:description" content="AURA SEOUL 브랜드 사이트·회사 홈페이지·쇼핑몰 제작(30만원부터)과 월 유지보수. 이메일로 견적을 요청할 수 있습니다.">
 <meta property="og:url" content="https://portfolio.auraseoul.kr/commissions.html">
 <meta property="og:image" content="https://portfolio.auraseoul.kr/assets/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -133,7 +133,7 @@ a { color: inherit; }
 
 /* 2026-12-05: 패키지 · 월 유지보수 · 견적 요청서 */
 .note-top { margin: -16px 0 24px; font-size: 14px; }
-.pk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+.pk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
 .pk { display: grid; gap: 14px; align-content: start; padding: 26px 22px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); position: relative; transition: background .3s; }
 .pk:last-child { border-right: 0; }
 .pk:hover { background: color-mix(in srgb, #fff 45%, transparent); }
@@ -141,7 +141,7 @@ a { color: inherit; }
 .pk .meta em { font-style: normal; margin-left: 8px; padding: 2px 7px; border: 1px solid var(--signal); border-radius: 999px; font-size: 10px; }
 .pk h3 { margin: 0; font-family: "Hahmlet", serif; font-weight: 600; font-size: 20px; line-height: 1.35; letter-spacing: -.02em; }
 .pk-price { margin: 0; display: flex; align-items: baseline; gap: 4px; }
-.pk-price b { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 300; font-size: 56px; line-height: .9; letter-spacing: .01em; }
+.pk-price b { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 300; font-size: 52px; line-height: .9; letter-spacing: .01em; }
 .pk-price b.sm { font-family: inherit; font-weight: 700; font-size: 22px; line-height: 1.6; letter-spacing: -.02em; }
 .pk-price span { font-size: 14px; color: var(--ink-muted); }
 .pk-for { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-muted); min-height: 4.95em; }
@@ -185,7 +185,8 @@ a { color: inherit; }
 .qa dd { margin: 0; }
 .qa .copy { margin-left: 6px; border: 1px solid var(--ink); background: none; font: 500 10px/1 var(--f-mono); padding: 4px 6px; cursor: pointer; }
 .qa p { margin: 0; font-size: 13.5px; }
-@media (max-width: 1000px) { .pk-grid, .pk-common { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pk:nth-child(2n) { border-right: 0; } .pk:nth-child(2n+1) { border-right: 1px solid var(--line); } .ask { grid-template-columns: 1fr; } .qa { position: static; } }
+@media (max-width: 1200px) { .pk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pk:nth-child(3n) { border-right: 0; } }
+@media (max-width: 1000px) { .pk-grid, .pk-common { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pk:nth-child(n) { border-right: 1px solid var(--line); } .pk:nth-child(2n) { border-right: 0; } .ask { grid-template-columns: 1fr; } .qa { position: static; } }
 @media (max-width: 640px) { .pk-grid, .pk-common, .care { grid-template-columns: 1fr; } .pk, .care > div { border-right: 0 !important; } .pk-for { min-height: 0; } .qf .two-col { grid-template-columns: 1fr; } .qf fieldset.two { grid-template-columns: 1fr; } }
 </style>
 <script id="bmLoaderFlag">try{if(!sessionStorage.getItem("bma-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("bm-loading");window.__bmT0=Date.now();setTimeout(function(){document.documentElement.classList.remove("bm-loading")},9000)}}catch(e){}</script>
@@ -216,12 +217,12 @@ a { color: inherit; }
     <span class="meta"><a href="connection.html" style="text-decoration:none"><span data-ko="연락" data-en="Contact">연락</span></a> / <span data-ko="작업 의뢰 받는 중" data-en="Open for commissions">작업 의뢰 받는 중</span></span>
     <div class="row">
       <div><h1 class="display">Commis&shy;sions</h1><img class="cm-mark" src="assets/wordmark.webp" alt="AURA SEOUL" width="900" height="173"></div>
-      <p class="lead muted" data-ko="AURA SEOUL 이름으로 홈페이지 제작과 유지보수를 맡습니다. 상담부터 오픈 후 관리까지 혼자 합니다." data-en="Under the AURA SEOUL name I build and maintain websites, from the first consultation to aftercare, on my own.">AURA SEOUL 이름으로 홈페이지 제작과 유지보수를 맡습니다. 상담부터 오픈 후 관리까지 혼자 합니다.</p>
+      <p class="lead muted" data-ko="AURA SEOUL 이름으로 브랜드 사이트, 회사 홈페이지, 쇼핑몰을 만들고 유지보수합니다. 상담부터 오픈 후 관리까지 혼자 합니다." data-en="Under the AURA SEOUL name I build and maintain brand sites, company websites and online shops, from the first consultation to aftercare, on my own.">AURA SEOUL 이름으로 브랜드 사이트, 회사 홈페이지, 쇼핑몰을 만들고 유지보수합니다. 상담부터 오픈 후 관리까지 혼자 합니다.</p>
     </div>
   </div>
 
   <section class="sec" aria-labelledby="pk-title">
-    <div class="sec-head"><h2 class="label" id="pk-title"><span data-ko="제작 패키지" data-en="Website packages">제작 패키지</span></h2><span class="meta">KRW · 04</span></div>
+    <div class="sec-head"><h2 class="label" id="pk-title"><span data-ko="제작 패키지" data-en="Website packages">제작 패키지</span></h2><span class="meta">KRW · 05</span></div>
     <p class="muted note-top" data-ko="금액은 시작가입니다. 상담 후 범위에 맞춰 견적서를 드립니다." data-en="Prices are starting points. After a consultation you get a quote fitted to the scope.">금액은 시작가입니다. 상담 후 범위에 맞춰 견적서를 드립니다.</p>
     <div class="pk-grid">
       <article class="pk">
@@ -234,17 +235,17 @@ a { color: inherit; }
       </article>
       <article class="pk is-pick">
         <span class="meta sig">B · BUSINESS <em data-ko="추천" data-en="Recommended">추천</em></span>
-        <h3><span data-ko="기업 홈페이지" data-en="Company website">기업 홈페이지</span></h3>
+        <h3><span data-ko="브랜드·기업 홈페이지" data-en="Brand or company site">브랜드·기업 홈페이지</span></h3>
         <p class="pk-price"><b>80</b><span data-ko="만원부터" data-en="0,000 KRW +">만원부터</span></p>
-        <p class="pk-for" data-ko="회사소개·서비스·사례·문의를 나눠 보여줘야 하는 기업·기관" data-en="For companies that need separate pages for about, services, cases and contact">회사소개·서비스·사례·문의를 나눠 보여줘야 하는 기업·기관</p>
+        <p class="pk-for" data-ko="브랜드 소개·제품이나 서비스·사례·문의를 페이지별로 나눠 보여 줘야 하는 브랜드와 기업" data-en="For brands and companies that need separate pages for the story, products or services, cases and contact">브랜드 소개·제품이나 서비스·사례·문의를 페이지별로 나눠 보여 줘야 하는 브랜드와 기업</p>
         <dl class="pk-spec"><div><dt>Pages</dt><dd><span data-ko="5페이지" data-en="5 pages">5페이지</span></dd></div><div><dt>Period</dt><dd><span data-ko="약 14일" data-en="About 14 days">약 14일</span></dd></div><div><dt>Revision</dt><dd><span data-ko="디자인 수정 3회" data-en="3 design revisions">디자인 수정 3회</span></dd></div><div><dt>Tool</dt><dd><span data-ko="아임웹 또는 Framer" data-en="imweb or Framer">아임웹 또는 Framer</span></dd></div></dl>
-        <button class="pk-go" type="button" data-pick="기업 홈페이지 5페이지 (80만원~)"><span data-ko="이 패키지로 견적 요청 →" data-en="Request a quote →">이 패키지로 견적 요청 →</span></button>
+        <button class="pk-go" type="button" data-pick="브랜드·기업 홈페이지 5페이지 (80만원~)"><span data-ko="이 패키지로 견적 요청 →" data-en="Request a quote →">이 패키지로 견적 요청 →</span></button>
       </article>
       <article class="pk">
         <span class="meta sig">C · PREMIUM</span>
         <h3><span data-ko="관리 기능 포함" data-en="With admin boards">관리 기능 포함</span></h3>
         <p class="pk-price"><b>160</b><span data-ko="만원부터" data-en="0,000 KRW +">만원부터</span></p>
-        <p class="pk-for" data-ko="공지·소식·포트폴리오처럼 글과 사진을 꾸준히 올려야 하는 경우" data-en="When you post news, notices or portfolio items yourself">공지·소식·포트폴리오처럼 글과 사진을 꾸준히 올려야 하는 경우</p>
+        <p class="pk-for" data-ko="공지·소식·룩북·포트폴리오처럼 글과 사진을 직접 꾸준히 올려야 하는 경우" data-en="When you post news, lookbooks or portfolio items yourself">공지·소식·룩북·포트폴리오처럼 글과 사진을 직접 꾸준히 올려야 하는 경우</p>
         <dl class="pk-spec"><div><dt>Pages</dt><dd><span data-ko="10페이지" data-en="10 pages">10페이지</span></dd></div><div><dt>Period</dt><dd><span data-ko="약 21일" data-en="About 21 days">약 21일</span></dd></div><div><dt>Revision</dt><dd><span data-ko="디자인 수정 3회" data-en="3 design revisions">디자인 수정 3회</span></dd></div><div><dt>Tool</dt><dd><span data-ko="아임웹" data-en="imweb">아임웹</span></dd></div></dl>
         <button class="pk-go" type="button" data-pick="관리 기능 포함 10페이지 (160만원~)"><span data-ko="이 패키지로 견적 요청 →" data-en="Request a quote →">이 패키지로 견적 요청 →</span></button>
       </article>
@@ -255,6 +256,14 @@ a { color: inherit; }
         <p class="pk-for" data-ko="회원가입·데이터 저장·관리자 화면·3D 연출처럼 웹빌더로는 어려운 기능이 필요한 경우" data-en="Sign-up, saved data, an admin screen or 3D motion that a site builder can’t do">회원가입·데이터 저장·관리자 화면·3D 연출처럼 웹빌더로는 어려운 기능이 필요한 경우</p>
         <dl class="pk-spec"><div><dt>Build</dt><dd><span data-ko="코드 직접 개발" data-en="Hand-written code">코드 직접 개발</span></dd></div><div><dt>Deploy</dt><dd><span data-ko="Vercel 등 배포" data-en="Vercel or similar">Vercel 등 배포</span></dd></div><div><dt>Period</dt><dd><span data-ko="견적서에 명시" data-en="Set in the quote">견적서에 명시</span></dd></div></dl>
         <button class="pk-go" type="button" data-pick="자체 개발 · 웹앱·인터랙션 (상담 후 견적)"><span data-ko="이 패키지로 견적 요청 →" data-en="Request a quote →">이 패키지로 견적 요청 →</span></button>
+      </article>
+      <article class="pk">
+        <span class="meta sig">E · SHOP</span>
+        <h3><span data-ko="쇼핑몰 · 예약 사이트" data-en="Online shop · Booking">쇼핑몰 · 예약 사이트</span></h3>
+        <p class="pk-price"><b class="sm" data-ko="상담 후 견적" data-en="Quoted">상담 후 견적</b></p>
+        <p class="pk-for" data-ko="상품을 팔거나 예약을 받는 브랜드·가게. 상품 수와 결제·배송·예약 방식에 따라 범위를 정합니다." data-en="For brands and shops that sell products or take bookings. Scope depends on the number of products and how payment, shipping and booking work.">상품을 팔거나 예약을 받는 브랜드·가게. 상품 수와 결제·배송·예약 방식에 따라 범위를 정합니다.</p>
+        <dl class="pk-spec"><div><dt>Shop</dt><dd><span data-ko="상품·결제·배송 설정" data-en="Products, payment, shipping">상품·결제·배송 설정</span></dd></div><div><dt>Booking</dt><dd><span data-ko="예약·일정 관리" data-en="Bookings and schedule">예약·일정 관리</span></dd></div><div><dt>Tool</dt><dd><span data-ko="아임웹 등" data-en="imweb or similar">아임웹 등</span></dd></div></dl>
+        <button class="pk-go" type="button" data-pick="쇼핑몰 · 예약 사이트 (상담 후 견적)"><span data-ko="이 패키지로 견적 요청 →" data-en="Request a quote →">이 패키지로 견적 요청 →</span></button>
       </article>
     </div>
     <ul class="pk-common">
@@ -273,7 +282,7 @@ a { color: inherit; }
       <div><span class="meta sig">PRO</span><p class="care-price"><b>150</b><span data-ko="만원 / 월" data-en="0,000 KRW / mo">만원 / 월</span></p><p data-ko="중간 수정 월 10건 안팎 · 신규 섹션 제작 우선 처리 · 월 1회 사이트 점검 리포트" data-en="About 10 medium edits a month · new sections first · monthly site check">중간 수정 월 10건 안팎 · 신규 섹션 제작 우선 처리 · 월 1회 사이트 점검 리포트</p><button class="pk-go" type="button" data-pick="월 고정 프로 (월 150만원)"><span data-ko="견적 요청 →" data-en="Request →">견적 요청 →</span></button></div>
     </div>
     <ul class="fine">
-      <li data-ko="빠른 작업·추가 수정·페이지 추가는 상담 후 안내하고, 쇼핑·예약 기능은 범위에 따라 따로 견적을 드립니다." data-en="Rush work, extra revisions and extra pages are quoted on request; shop and booking features are quoted by scope.">빠른 작업·추가 수정·페이지 추가는 상담 후 안내하고, 쇼핑·예약 기능은 범위에 따라 따로 견적을 드립니다.</li>
+      <li data-ko="빠른 작업·추가 수정·페이지 추가는 상담 후 안내합니다." data-en="Rush work, extra revisions and extra pages are quoted on request.">빠른 작업·추가 수정·페이지 추가는 상담 후 안내합니다.</li>
       <li data-ko="아임웹 요금제, 도메인, 서버 비용은 별도이며 고객님 명의로 결제합니다. 관리자 권한 초대로 작업하므로 비밀번호는 받지 않습니다." data-en="Site-builder plans, domains and servers are paid separately in your name. I work through an admin invitation, so I never ask for passwords.">아임웹 요금제, 도메인, 서버 비용은 별도이며 고객님 명의로 결제합니다. 관리자 권한 초대로 작업하므로 비밀번호는 받지 않습니다.</li>
       <li data-ko="월 유지보수의 남은 건수는 다음 달로 넘어가지 않으며, 24시간 안 긴급 처리는 30%가 추가됩니다." data-en="Unused monthly edits don’t roll over; urgent work within 24 hours adds 30%.">월 유지보수의 남은 건수는 다음 달로 넘어가지 않으며, 24시간 안 긴급 처리는 30%가 추가됩니다.</li>
     </ul>
@@ -287,9 +296,10 @@ a { color: inherit; }
           <select name="pkg" id="qPkg" required>
             <option value="">선택해 주세요</option>
             <option>원페이지 홈페이지 (30만원~)</option>
-            <option>기업 홈페이지 5페이지 (80만원~)</option>
+            <option>브랜드·기업 홈페이지 5페이지 (80만원~)</option>
             <option>관리 기능 포함 10페이지 (160만원~)</option>
             <option>자체 개발 · 웹앱·인터랙션 (상담 후 견적)</option>
+            <option>쇼핑몰 · 예약 사이트 (상담 후 견적)</option>
             <option>월 고정 라이트 (월 30만원)</option>
             <option>월 고정 스탠다드 (월 70만원)</option>
             <option>월 고정 프로 (월 150만원)</option>
@@ -335,6 +345,7 @@ a { color: inherit; }
       <a class="btn" href="work/window-and-sash.html">SPEC-002 · WINDOW &amp; SASH</a>
       <a class="btn" href="work/feed-renewal.html">SPEC-003 · FEED RENEWAL</a>
       <a class="btn" href="work/new-year-card-2027.html">SPEC-004 · 2027 NEW YEAR CARD</a>
+      <a class="btn" href="work/afterimage.html">SPEC-008 · AFTERIMAGE</a>
     </div>
   </section>
 </main>
