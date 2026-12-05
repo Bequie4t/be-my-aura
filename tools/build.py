@@ -54,7 +54,6 @@ def head(title, desc, path, img, up):
 <meta property="og:image" content="{SITE}/{img}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{SITE}/{path}">
-<link rel="icon" href="{ICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="{FONTS}" onload="this.onload=null;this.rel='stylesheet'">
@@ -71,7 +70,7 @@ def nav(up, cur, here=None):
 def foot(up):
     return f'''<footer class="foot wrap">
   <div style="display:grid; gap:6px;"><span class="label">BE MY AURA</span><span class="meta">{bi({'ko': '이산희의 작업 표본 기록 · 2026', 'en': 'A specimen archive by Lee Sanhee · 2026'})}</span></div>
-  <div style="display:grid; gap:6px; justify-items:end;"><div class="code" aria-hidden="true"></div><span class="meta">0713 2026 0026</span></div>
+  {M.studio(up)}
 </footer>
 {M.script(up)}<script src="{up}assets/lang.js"></script>
 </body>
@@ -86,7 +85,11 @@ def cover(w, up, lazy=True):
     if not c: return ''
     x = c[0]
     cls = ' '.join(k for k in (['fit'] if x.get('fit') else []) + (['keep'] if x.get('keep') else []))
-    return img(x['src'], w['title'], up, cls, lazy)
+    src = x['src']; still = src.rsplit('.', 1)[0] + '-still.webp'
+    if os.path.exists(os.path.join(ROOT, still)):  # 움직이는 표지: 평소엔 정지 컷, 손을 올릴 때만 재생 (렉 줄이기)
+        c = f' class="{cls}"' if cls else ''
+        return f'<img src="{up}{still}" data-anim="{up}{src}" alt="{e(w["title"])}"{c}{" loading=\"lazy\"" if lazy else ""} decoding="async">'
+    return img(src, w['title'], up, cls, lazy)
 
 def commission(up):
     return f'''<section class="commission" aria-labelledby="cm-t">

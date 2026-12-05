@@ -12,13 +12,13 @@ _W = json.load(open(os.path.join(ROOT, 'data', 'works.json'), encoding='utf-8'))
 N_WORKS = len(_W)
 
 FONT_LINKS = '''<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hahmlet:wght@200;300;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">'''
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Hahmlet:wght@300;600&family=Geist+Mono:wght@400;500&display=swap">'''
 
 # (파일, 메뉴 이름, 메뉴 설명, 숫자, 벽감 사진, 사진 설명, 상단 바 제목)
 PAGES = [
     ('index.html', 'Index', 'The archive, from the beginning', None, 'assets/san-veil.webp', 'SAN · VEILED', 'Specimen Archive'),
-    ('work.html', 'Work', 'Selected specimens', N_WORKS, 'assets/work-bma.webp', 'SPEC-009 · BE MY AURA', f'Work — {N_WORKS:02d} specimens'),
-    ('about.html', 'About', 'Lee Sanhee, designer', None, 'assets/sanhee-face.jpg', 'SPEC-000 · LEE SANHEE', 'About — Lee Sanhee'),
+    ('work.html', 'Work', 'Selected specimens', N_WORKS, 'assets/work-bma-still.webp', 'SPEC-009 · BE MY AURA', f'Work — {N_WORKS:02d} specimens'),
+    ('about.html', 'About', 'Lee Sanhee, designer', None, 'assets/sanhee-face-sm.webp', 'SPEC-000 · LEE SANHEE', 'About — Lee Sanhee'),
     ('commissions.html', 'Commissions', 'Web & brand, made to order', 3, 'assets/work-window.webp', 'SPEC-002 · WINDOW & SASH', 'Commissions — open'),
     ('connection.html', 'Connection', 'Hiring & collaboration', None, 'assets/hee-crown.webp', 'HEE · CROWNED', 'Connection — open to work'),
 ]
@@ -36,16 +36,25 @@ LOADER_FLAG = '<script id="bmLoaderFlag">try{if(!sessionStorage.getItem("bma-see
 
 
 def head_links(up):
-    return f'{LOADER_FLAG}\n{FONT_LINKS}\n<link rel="stylesheet" href="{up}assets/menu.css">'
+    return f'{LOADER_FLAG}\n{FONT_LINKS}\n<link rel="icon" href="{up}assets/favicon.png">\n<link rel="stylesheet" href="{up}assets/menu.css">'
 
 
-def loader():
+STUDIO_MARK = '<!--studio-->'
+
+
+def studio(up):
+    return (f'{STUDIO_MARK}<a class="foot-studio" href="{up}commissions.html" aria-label="AURA SEOUL web studio">'
+            f'<img src="{up}assets/symbol-sm.webp" alt="" width="43" height="60" loading="lazy" decoding="async">'
+            f'<span><img src="{up}assets/wordmark.webp" alt="AURA SEOUL" width="180" height="35" loading="lazy" decoding="async"><small>Web studio · Daejeon</small></span></a>')
+
+
+def loader(up=''):
     names = '|'.join(f"{w['no']} · {w['title']}" for w in _W)
     return (f'<div class="bm-loader" id="bmLoader" aria-hidden="true" data-names="{_h.escape(names, quote=True)}">'
-            '<span class="ld-v"><i id="bmLdLine"></i></span><span class="ld-h"></span><span class="ld-glow"></span>'
+            '<span class="ld-glow"></span><span class="ld-sym"><img src="__UP__assets/symbol.webp" alt="" width="401" height="560" decoding="async" fetchpriority="high"><img class="fill" id="bmLdLine" src="__UP__assets/symbol.webp" alt="" width="401" height="560" decoding="async"></span>'
             '<div class="ld-title"><span class="a">Be my</span> <em class="b">Aura</em></div>'
             '<p class="ld-sub">Specimen Archive of Lee Sanhee</p>'
-            '<div class="ld-bot"><span class="ld-num" id="bmLdNum">000</span><span class="ld-spec" id="bmLdSpec">SPEC-000 · BE MY AURA</span></div></div>\n')
+            '<div class="ld-bot"><span class="ld-num" id="bmLdNum">000</span><span class="ld-spec" id="bmLdSpec">SPEC-000 · BE MY AURA</span></div></div>\n').replace('__UP__', up)
 
 
 def bar(up, cur, here=None):
@@ -57,12 +66,12 @@ def bar(up, cur, here=None):
         cnt = f'<span class="c">{n:02d}</span>' if n else '<span class="c"></span>'
         rows += (f'<li><a href="{up}{f}"{cur_attr} data-k="{k}"><span class="n">{ROMAN[k]}</span>'
                  f'<span class="w">{name}</span><em>{desc}</em>{cnt}</a></li>')
-        imgs += f'<img src="{up}{im}" alt="" data-k="{k}" data-cap="{_h.escape(cap, quote=True)}" loading="lazy" decoding="async"{" class=on" if f == cur or (k == 0 and not me) else ""}>'
+        imgs += f'<img data-src="{up}{im}" alt="" data-k="{k}" data-cap="{_h.escape(cap, quote=True)}" decoding="async"{" class=on" if f == cur or (k == 0 and not me) else ""}>'
     side = ''.join(f'<a href="{h if h.startswith("http") else up + h}"' + (' target="_blank" rel="noopener"' if h.startswith('http') else '') + (' target="_blank" rel="noopener"' if h.endswith('.pdf') else '') + f'>{name} ↗</a>' for h, name in SIDE)
     lang = '<button class="lang" type="button" aria-label="KO EN"><span data-l="ko">KO</span><span data-l="en">EN</span></button>'
     cap0 = next((p[5] for p in PAGES if p[0] == cur), PAGES[0][5])
-    return loader() + f'''<header class="bm-bar" id="bmBar">
-  <a class="bm-brand" href="{up}index.html" aria-label="BE MY AURA home"><span>BE MY AURA</span><em>Archive 026</em></a>
+    return loader(up) + f'''<header class="bm-bar" id="bmBar">
+  <a class="bm-brand" href="{up}index.html" aria-label="BE MY AURA home"><img src="{up}assets/symbol-sm.webp" alt="" width="17" height="24" decoding="async"><span>BE MY AURA</span><em>Archive 026</em></a>
   <span class="bm-here">{here}</span>
   <button class="bm-menu-btn" type="button" aria-expanded="false" aria-controls="bmMenu"><span class="x" aria-hidden="true"></span><span class="t o">Index</span><span class="t c">Close</span></button>
 </header>
@@ -71,7 +80,7 @@ def bar(up, cur, here=None):
     <nav class="bm-list" aria-label="Menu"><span class="bm-k">Contents</span><ol>{rows}</ol></nav>
     <figure class="bm-niche" aria-hidden="true"><div class="arch">{imgs}</div><figcaption>{cap0}</figcaption></figure>
   </div>
-  <div class="bm-menu-foot"><span class="links">{side}<a href="{up}connection.html">Email</a></span><span class="bm-lang"><span>© 2026 Lee Sanhee · Daejeon</span>{lang}</span></div>
+  <div class="bm-menu-foot"><span class="links">{side}<a href="{up}connection.html">Email</a></span><span class="bm-lang"><a class="bm-studio" href="{up}commissions.html"><img data-src="{up}assets/wordmark.webp" alt="AURA SEOUL" width="120" height="23"></a>{lang}</span></div>
 </div>
 '''
 
@@ -103,6 +112,10 @@ def apply_static(root=ROOT):
             H = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + '\n' + bar('', f), H, count=1)
             H = H.replace('<footer class="foot wrap">', next_link('', f) + '<footer class="foot wrap">', 1)
             H = H.replace('<script src="assets/lang.js"></script>', script('') + '<script src="assets/lang.js"></script>', 1)
+        H = re.sub(r'\n *<!--studio-->.*?</a>(?=\n</footer>)', '', H, flags=re.S)
+        H = H.replace('  <div style="display:grid; gap:6px; justify-items:end;"><div class="code" aria-hidden="true"></div><span class="meta">0713 2026 0026</span></div>\n', '', 1)
+        H = H.replace('\n</footer>', '\n  ' + studio('') + '\n</footer>', 1)
+        H = re.sub(r'<link rel="icon" href="data:image/svg\+xml[^"]*">\n?', '', H)
         open(p, 'w', encoding='utf-8').write(H)
         print('menu:', f)
 

@@ -19,7 +19,7 @@
       shown += (target - shown) * .16; if (target === 1 && shown > .995) shown = 1;
       var p = Math.round(shown * 100);
       if (p !== lastP) {
-        lastP = p; num.textContent = ('00' + p).slice(-3); line.style.transform = 'scaleY(' + (p / 100) + ')';
+        lastP = p; num.textContent = ('00' + p).slice(-3); line.style.clipPath = 'inset(' + (100 - p) + '% 0 0 0)';
         if (names.length) spec.textContent = names[Math.min(names.length - 1, Math.floor(shown * names.length))];
       }
       if (shown === 1 && el >= MIN) return finish();
@@ -42,6 +42,7 @@
       root.classList.toggle('bm-open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open && !menu.dataset.loaded) { menu.dataset.loaded = '1'; menu.querySelectorAll('img[data-src]').forEach(function (im) { im.src = im.dataset.src; }); }
       if (open) { lastFocus = document.activeElement; menu.removeAttribute('inert'); setTimeout(function () { (menu.querySelector('[aria-current="page"]') || links[0]).focus({ preventScroll: true }); }, 60); }
       else { menu.setAttribute('inert', ''); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
     };
@@ -70,6 +71,7 @@
     var lastY = window.scrollY, ticking = false, darks = document.querySelectorAll('[data-dark]');
     var onScroll = function () {
       var y = window.scrollY;
+      bar.classList.toggle('is-solid', y > 40);
       if (!root.classList.contains('bm-open')) bar.classList.toggle('is-hidden', y > 160 && y > lastY + 2);
       if (y < lastY - 2) bar.classList.remove('is-hidden');
       var dark = false;
@@ -87,6 +89,15 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
     ins.forEach(function (el) { io.observe(el); });
   } else ins.forEach(function (el) { el.classList.add('on'); });
+
+  /* 움직이는 표지는 손을 올렸을 때만 재생합니다 (평소엔 정지 컷) */
+  if (window.matchMedia && matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('img[data-anim]').forEach(function (im) {
+      var still = im.getAttribute('src'), host = im.closest('a') || im;
+      host.addEventListener('pointerenter', function () { im.src = im.dataset.anim; });
+      host.addEventListener('pointerleave', function () { im.src = still; });
+    });
+  }
 
   /* 작업 분류 (work.html) */
   var fbtns = document.querySelectorAll('.px-filter button[data-f]');
