@@ -242,19 +242,20 @@ html[lang="en"] .statement { font-family: var(--f-serif); font-style: italic; fo
 </style>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="assets/menu.css">
 </head>
 <body>
 <header class="bm-bar" id="bmBar">
-  <a class="bm-brand" href="index.html"><i></i>BE MY AURA</a>
-  <span class="bm-here"><b>(00)</b> Index</span>
-  <div class="bm-right"><button class="lang" type="button" aria-label="KO EN"><span data-l="ko">KO</span><span data-l="en">EN</span></button><button class="bm-menu-btn" type="button" aria-expanded="false" aria-controls="bmMenu"><span class="bm-t"><span>Menu</span><span>Close</span></span><span class="bm-lines" aria-hidden="true"></span></button></div>
+  <a class="bm-brand" href="index.html" aria-label="BE MY AURA home"><i></i><span>BE MY AURA</span></a>
+  <span class="bm-here">Specimen Archive</span>
+  <button class="bm-menu-btn" type="button" aria-expanded="false" aria-controls="bmMenu" aria-label="Menu"><span class="bm-lines" aria-hidden="true"></span></button>
 </header>
+<a class="bm-tab" href="resume.pdf" target="_blank" rel="noopener"><b>R.</b><span>Résumé</span></a>
 <div class="bm-menu" id="bmMenu" aria-hidden="true">
-  <nav aria-label="Menu"><ol><li><a href="index.html" aria-current="page" data-peek="00" data-cap="SPEC-010 · BE MY AURA"><em>00</em><b>Index</b><small>Specimen archive</small></a></li><li><a href="work.html" data-peek="01" data-cap="SPEC-008 · AURA SEOUL"><em>01</em><b>Work</b><small>Selected works 01—10</small></a></li><li><a href="about.html" data-peek="02" data-cap="SPEC-000 · LEE SANHEE"><em>02</em><b>About</b><small>Lee Sanhee · Résumé</small></a></li><li><a href="commissions.html" data-peek="03" data-cap="SPEC-002 · WINDOW & SASH"><em>03</em><b>Commissions</b><small>Web & brand projects</small></a></li><li><a href="connection.html" data-peek="04" data-cap="AURA SEOUL · SAN"><em>04</em><b>Connection</b><small>Hiring & collaboration</small></a></li></ol></nav>
-  <div class="bm-peek" aria-hidden="true" data-cap="SPEC-010 · BE MY AURA"><span class="bm-frame"></span><img src="assets/work-bma.webp" alt="" data-k="00" loading="lazy" decoding="async" class=on><img src="assets/work-aura.webp" alt="" data-k="01" loading="lazy" decoding="async"><img src="assets/sanhee-face.jpg" alt="" data-k="02" loading="lazy" decoding="async"><img src="assets/work-window.webp" alt="" data-k="03" loading="lazy" decoding="async"><img src="assets/san-veil.webp" alt="" data-k="04" loading="lazy" decoding="async"></div>
-  <div class="bm-menu-foot"><span>Lee Sanhee — Brand &amp; Visual Designer · Daejeon, KR</span><span class="links"><a href="mailto:alonewd0@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/sanhee-lee/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/onewo1" target="_blank" rel="noopener">Behance ↗</a></span><span class="lang-m"><button class="lang" type="button" aria-label="KO EN"><span data-l="ko">KO</span><span data-l="en">EN</span></button></span></div>
+  <nav class="bm-big" aria-label="Menu"><ol><li><a href="work.html"><span class="w">Work</span><sup>9</sup></a></li><li><a href="about.html"><span class="w">About</span></a></li><li><a href="commissions.html"><span class="w">Commissions</span><sup>3</sup></a></li><li><a href="connection.html"><span class="w">Connection</span></a></li></ol></nav>
+  <ul class="bm-side"><li><a href="resume.pdf"><b>Résumé</b><span>One page, PDF.</span></a></li><li><a href="Lee-Sanhee-Portfolio-2026.pdf"><b>Portfolio PDF</b><span>12 pages of selected work.</span></a></li><li><a href="https://auraseoul.kr" target="_blank" rel="noopener"><b>AURA SEOUL Studio</b><span>Web & brand commissions, prices and process.</span></a></li></ul>
+  <div class="bm-menu-foot"><span class="links"><a href="mailto:alonewd0@gmail.com">Email</a><a href="https://www.linkedin.com/in/sanhee-lee/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.behance.net/onewo1" target="_blank" rel="noopener">Behance</a><span>© 2026 Lee Sanhee. Daejeon, KR</span></span><span class="bm-lang">Language <button class="lang" type="button" aria-label="KO EN"><span data-l="ko">KO</span><span data-l="en">EN</span></button></span></div>
 </div>
 
 <div class="grain" id="grain" aria-hidden="true"></div>
@@ -290,24 +291,23 @@ html[lang="en"] .statement { font-family: var(--f-serif); font-style: italic; fo
   </section>
 
   <section class="wrap specimens" aria-labelledby="spec-title">
-    <div class="sec-head"><h2 class="label" id="spec-title">Selected Works</h2><span class="meta"><span data-ko="작업 01—10" data-en="01—10">작업 01—10</span></span></div>
-    <ol class="spec-list">
-      <li><a href="work/holiday.html" data-img="assets/work-holiday.webp"><span class="meta sig">SPEC-001</span><span class="serif t">HOLIDAY</span><span class="meta c" data-ko="이벤트 웹 · 프로모션" data-en="Event web · Promotion">이벤트 웹 · 프로모션</span><span class="arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="work/window-and-sash.html" data-img="assets/work-window.webp"><span class="meta sig">SPEC-002</span><span class="serif t">WINDOW &amp; SASH</span><span class="meta c" data-ko="웹사이트 · 견적 계산 · 예약" data-en="Website · Estimate · Booking">웹사이트 · 견적 계산 · 예약</span><span class="arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="work/feed-renewal.html" data-img="assets/work-factory.webp"><span class="meta sig">SPEC-003</span><span class="serif t">FEED RENEWAL</span><span class="meta c" data-ko="웹사이트 리뉴얼 · 스크롤 인터랙션" data-en="Website renewal · Scroll interaction">웹사이트 리뉴얼 · 스크롤 인터랙션</span><span class="arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="work/window-compare.html" data-img="assets/work-compare.webp"><span class="meta sig">SPEC-004</span><span class="serif t">WINDOW COMPARE</span><span class="meta c" data-ko="서비스 데모 · 견적 비교" data-en="Service demo · Quote comparison">서비스 데모 · 견적 비교</span><span class="arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="work/new-year-card-2027.html" data-img="assets/work-newyear.webp"><span class="meta sig">SPEC-005</span><span class="serif t">2027 NEW YEAR CARD</span><span class="meta c" data-ko="웹앱 · AI · 프로모션" data-en="Web app · AI · Promotion">웹앱 · AI · 프로모션</span><span class="arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="work/404-blue.html" data-img="assets/work-404blue.webp"><span class="meta sig">SPEC-006</span><span class="serif t">404 BLUE</span><span class="meta c" data-ko="웹앱 · 기록" data-en="Web app · Journaling">웹앱 · 기록</span><span class="arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="work/gesture-invitation.html" data-img="assets/work-gesture.webp"><span class="meta sig">SPEC-007</span><span class="serif t">GESTURE INVITATION</span><span class="meta c" data-ko="모바일 웹 · 카메라 인터랙션" data-en="Mobile web · Camera interaction">모바일 웹 · 카메라 인터랙션</span><span class="arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="work/aura-seoul.html" data-img="assets/work-aura.webp"><span class="meta sig">SPEC-008</span><span class="serif t">AURA SEOUL</span><span class="meta c" data-ko="브랜드 아이덴티티 · 페르소나" data-en="Brand identity · Personas">브랜드 아이덴티티 · 페르소나</span><span class="arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="work/afterimage.html" data-img="assets/work-after.webp"><span class="meta sig">SPEC-009</span><span class="serif t">AFTERIMAGE</span><span class="meta c" data-ko="디지털 패션 · 룩북" data-en="Digital fashion · Lookbook">디지털 패션 · 룩북</span><span class="arrow" aria-hidden="true">→</span></a></li>
-      <li><a href="work/be-my-aura.html" data-img="assets/work-bma.webp"><span class="meta sig">SPEC-010</span><span class="serif t">BE MY AURA</span><span class="meta c" data-ko="웹 · WebGL · AI 영상" data-en="Web · WebGL · AI film">웹 · WebGL · AI 영상</span><span class="arrow" aria-hidden="true">→</span></a></li>
-    </ol>
+    <div class="sec-head"><h2 class="label" id="spec-title">Selected Works</h2><span class="meta"><span data-ko="작업 001—009" data-en="001—009">작업 001—009</span></span></div>
+    <!--tiles--><div class="px-tiles home-tiles">
+      <a class="px-tile" href="work/holiday.html" data-k="client"><img src="assets/work-holiday.webp" alt="HOLIDAY" class="keep" loading="lazy" decoding="async"><span class="cap"><span class="no"><b></b>SPEC-001</span><span><strong>HOLIDAY</strong><small data-ko="이벤트 웹 · 프로모션" data-en="Event web · Promotion">이벤트 웹 · 프로모션</small></span></span></a>
+      <a class="px-tile" href="work/window-and-sash.html" data-k="client"><img src="assets/work-window.webp" alt="WINDOW &amp; SASH" class="keep" loading="lazy" decoding="async"><span class="cap"><span class="no"><b></b>SPEC-002</span><span><strong>WINDOW &amp; SASH</strong><small data-ko="웹사이트 · 견적 계산 · 예약" data-en="Website · Estimate · Booking">웹사이트 · 견적 계산 · 예약</small></span></span></a>
+      <a class="px-tile" href="work/feed-renewal.html" data-k="client"><img src="assets/work-factory.webp" alt="FEED RENEWAL" class="keep" loading="lazy" decoding="async"><span class="cap"><span class="no"><b></b>SPEC-003</span><span><strong>FEED RENEWAL</strong><small data-ko="웹사이트 리뉴얼 · 스크롤 인터랙션" data-en="Website renewal · Scroll interaction">웹사이트 리뉴얼 · 스크롤 인터랙션</small></span></span></a>
+      <a class="px-tile" href="work/new-year-card-2027.html" data-k="own"><img src="assets/work-newyear.webp" alt="2027 NEW YEAR CARD" class="keep" loading="lazy" decoding="async"><span class="cap"><span class="no"><b></b>SPEC-004</span><span><strong>2027 NEW YEAR CARD</strong><small data-ko="웹앱 · AI · 프로모션" data-en="Web app · AI · Promotion">웹앱 · AI · 프로모션</small></span></span></a>
+      <a class="px-tile" href="work/404-blue.html" data-k="own"><img src="assets/work-404blue.webp" alt="404 BLUE" class="keep" loading="lazy" decoding="async"><span class="cap"><span class="no"><b></b>SPEC-005</span><span><strong>404 BLUE</strong><small data-ko="웹앱 · 기록" data-en="Web app · Journaling">웹앱 · 기록</small></span></span></a>
+      <a class="px-tile" href="work/gesture-invitation.html" data-k="demo"><img src="assets/work-gesture.webp" alt="GESTURE INVITATION" class="keep" loading="lazy" decoding="async"><span class="cap"><span class="no"><b></b>SPEC-006</span><span><strong>GESTURE INVITATION</strong><small data-ko="모바일 웹 · 카메라 인터랙션" data-en="Mobile web · Camera interaction">모바일 웹 · 카메라 인터랙션</small></span></span></a>
+      <a class="px-tile" href="work/aura-seoul.html" data-k="own"><img src="assets/work-aura.webp" alt="AURA SEOUL" class="keep" loading="lazy" decoding="async"><span class="cap"><span class="no"><b></b>SPEC-007</span><span><strong>AURA SEOUL</strong><small data-ko="브랜드 아이덴티티 · 페르소나" data-en="Brand identity · Personas">브랜드 아이덴티티 · 페르소나</small></span></span></a>
+      <a class="px-tile" href="work/afterimage.html" data-k="own"><img src="assets/work-after.webp" alt="AFTERIMAGE" class="keep" loading="lazy" decoding="async"><span class="cap"><span class="no"><b></b>SPEC-008</span><span><strong>AFTERIMAGE</strong><small data-ko="디지털 패션 · 룩북" data-en="Digital fashion · Lookbook">디지털 패션 · 룩북</small></span></span></a>
+      <a class="px-tile" href="work/be-my-aura.html" data-k="own"><img src="assets/work-bma.webp" alt="BE MY AURA" class="keep" loading="lazy" decoding="async"><span class="cap"><span class="no"><b></b>SPEC-009</span><span><strong>BE MY AURA</strong><small data-ko="웹 · WebGL · AI 영상" data-en="Web · WebGL · AI film">웹 · WebGL · AI 영상</small></span></span></a>
+    </div><!--/tiles-->
     <img class="peek" id="peek" alt="" aria-hidden="true">
   </section>
 </main>
 
-<a class="bm-next" href="work.html"><span class="k">Next — (01) Selected works 01—10</span><span class="t">Work<i>→</i></span></a>
+<a class="bm-next" href="work.html"><span class="k">Next</span><span class="t">Work<i>→</i></span></a>
 <footer class="foot wrap">
   <div style="display:grid; gap:6px;"><span class="label">BE MY AURA</span><span class="meta">© 2026 이산희 LEE SANHEE</span></div>
   <div class="foot-links label"><a href="mailto:alonewd0@gmail.com"><span data-ko="이메일 ↗" data-en="Email ↗">이메일 ↗</span></a><a href="https://www.linkedin.com/in/sanhee-lee/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/onewo1" target="_blank" rel="noopener">Behance ↗</a></div>
