@@ -6,7 +6,7 @@
     if (!L || !html.classList.contains('bm-loading')) return;
     var num = document.getElementById('bmLdNum'), line = document.getElementById('bmLdLine'), spec = document.getElementById('bmLdSpec');
     var names = (L.dataset.names || '').split('|').filter(Boolean);
-    var t0 = window.__bmT0 || Date.now(), shown = 0, target = 0, loaded = document.readyState === 'complete', ext = null, done = false, MIN = 900, MAX = 3200, lastP = -1;
+    var t0 = window.__bmT0 || Date.now(), shown = 0, target = 0, loaded = document.readyState === 'complete', ext = null, done = false, MIN = 1100, MAX = 3200, lastP = -1;
     window.addEventListener('load', function () { loaded = true; });
     window.addEventListener('bma:progress', function (e) { ext = e.detail; });
     var wantsFrames = !!document.getElementById('loadBar');
@@ -28,8 +28,9 @@
     var finish = function () {
       if (done) return; done = true;
       try { sessionStorage.setItem('bma-seen', '1'); } catch (e) {}
-      L.classList.add('is-leaving'); html.classList.remove('bm-loading');
-      setTimeout(function () { L.remove(); }, 1000);
+      L.classList.add('is-done');
+      setTimeout(function () { L.classList.add('is-leaving'); html.classList.remove('bm-loading'); }, 620);
+      setTimeout(function () { L.remove(); }, 1700);
     };
     requestAnimationFrame(tick);
   })();

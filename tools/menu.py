@@ -12,7 +12,7 @@ _W = json.load(open(os.path.join(ROOT, 'data', 'works.json'), encoding='utf-8'))
 N_WORKS = len(_W)
 
 FONT_LINKS = '''<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">'''
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hahmlet:wght@200;300;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">'''
 
 # (파일, 메뉴 이름, 메뉴 설명, 숫자, 벽감 사진, 사진 설명, 상단 바 제목)
 PAGES = [
@@ -42,11 +42,10 @@ def head_links(up):
 def loader():
     names = '|'.join(f"{w['no']} · {w['title']}" for w in _W)
     return (f'<div class="bm-loader" id="bmLoader" aria-hidden="true" data-names="{_h.escape(names, quote=True)}">'
-            '<div class="ld-top"><span>BE MY AURA</span><span>Specimen Archive · Lee Sanhee</span></div>'
-            '<div class="ld-niche"><svg viewBox="0 0 300 400" preserveAspectRatio="none"><path d="M.5 .5H299.5V399.5H.5Z"/></svg>'
-            '<span class="ld-fill" id="bmLdLine"></span><span class="ld-num" id="bmLdNum">000</span></div>'
-            '<div class="ld-bot"><span class="ld-k">Now unsealing</span><span class="ld-spec" id="bmLdSpec">SPEC-000 · BE MY AURA</span></div>'
-            '<i class="ld-x tl"></i><i class="ld-x tr"></i><i class="ld-x bl"></i><i class="ld-x br"></i></div>\n')
+            '<span class="ld-v"><i id="bmLdLine"></i></span><span class="ld-h"></span><span class="ld-glow"></span>'
+            '<div class="ld-title"><span class="a">Be my</span> <em class="b">Aura</em></div>'
+            '<p class="ld-sub">Specimen Archive of Lee Sanhee</p>'
+            '<div class="ld-bot"><span class="ld-num" id="bmLdNum">000</span><span class="ld-spec" id="bmLdSpec">SPEC-000 · BE MY AURA</span></div></div>\n')
 
 
 def bar(up, cur, here=None):
