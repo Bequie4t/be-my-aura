@@ -69,11 +69,13 @@ def bar(up, cur, here=None):
         imgs += f'<img data-src="{up}{im}" alt="" data-k="{k}" data-cap="{_h.escape(cap, quote=True)}" decoding="async"{" class=on" if f == cur or (k == 0 and not me) else ""}>'
     side = ''.join(f'<a href="{h if h.startswith("http") else up + h}"' + (' target="_blank" rel="noopener"' if h.startswith('http') else '') + (' target="_blank" rel="noopener"' if h.endswith('.pdf') else '') + f'>{name} ↗</a>' for h, name in SIDE)
     lang = '<button class="lang" type="button" aria-label="KO EN"><span data-l="ko">KO</span><span data-l="en">EN</span></button>'
+    links = ''.join(f'<a href="{up}{f}"' + (' aria-current="page"' if f == cur else '') + f'>{name}' + (f'<sup>{n:02d}</sup>' if n else '') + '</a>' for f, name, _, n, *_ in PAGES[1:])
     cap0 = next((p[5] for p in PAGES if p[0] == cur), PAGES[0][5])
     return loader(up) + f'''<header class="bm-bar" id="bmBar">
   <a class="bm-brand" href="{up}index.html" aria-label="BE MY AURA home"><img src="{up}assets/symbol-sm.webp" alt="" width="17" height="24" decoding="async"><span>BE MY AURA</span><em>Archive 026</em></a>
   <span class="bm-here">{here}</span>
-  <button class="bm-menu-btn" type="button" aria-expanded="false" aria-controls="bmMenu"><span class="x" aria-hidden="true"></span><span class="t o">Index</span><span class="t c">Close</span></button>
+  <nav class="bm-links" aria-label="Pages">{links}</nav>
+  <span class="bm-right">{lang}<button class="bm-menu-btn" type="button" aria-expanded="false" aria-controls="bmMenu"><span class="x" aria-hidden="true"></span><span class="t o">Index</span><span class="t c">Close</span></button></span>
 </header>
 <div class="bm-menu" id="bmMenu" aria-hidden="true">
   <div class="bm-menu-in">
